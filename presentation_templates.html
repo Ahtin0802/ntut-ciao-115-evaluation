@@ -746,7 +746,7 @@
       { tag: "活動 #09", title: "115-1 校慶園遊會《Cheer 一杯》", subtitle: "10/31（六）｜第 39 號攤位・實收 $1,873", bullets: ["回收紙箱手繪環保招牌", "舞台演唱〈不是因為天氣晴朗才愛你〉", "留存 4 頁活動企劃暨檢討報告"], layout: "stat", photos: [], highlight: "$1,873", statLabel: "校慶擺攤所得" },
       { tag: "活動 #10", title: "115-1 期中公演《別為青春「雀」步！》", subtitle: "11/12 一大川堂｜9 曲・5 商家贊助 $1,780・77 頁結案", bullets: ["邀臺大烏克麗麗社聯演", "全場大合照 ＋ QR 即時歌單"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_期中公演照片/midterm_concert_05.jpg", "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_concert_03.jpg", "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_concert_06.jpg"], highlight: "77頁", statLabel: "完整結案報告" },
       { tag: "活動 #11", title: "115-1 淡水社遊", subtitle: "11/14（六）｜滿意度 93.75%・59 張實拍", bullets: ["紅毛城＋淡水河畔團體照", "文化走讀 ＋ 團康（87.5%）"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_社遊照片/club_trip_32.jpg", "assets/04_活動影像紀錄/115-1_社遊照片/club_trip_28.jpg", "assets/04_活動影像紀錄/115-1_社遊照片/club_trip_50.jpg"], highlight: "93.8%", statLabel: "行程滿意度" },
-      { tag: "校方＆學生會", title: "配合學校與學生會活動演出", subtitle: "校園演唱會 × 喜來登校慶校友會晚宴・擴大社團宣傳", bullets: ["學生會校園演唱會：滿場大禮堂演出", "校慶校友會晚宴：攜手阿卡北拉社於喜來登演出"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_07.jpg", "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/alumni_banquet_01.jpg", "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_06.jpg"], highlight: "跨界宣傳", statLabel: "校慶暨校園演唱會" },
+      { tag: "校方＆學生會", title: "配合學校與學生會活動演出", subtitle: "校園演唱會 × 喜來登校慶校友會晚宴・擴大社團宣傳", bullets: ["學生會校園演唱會：滿場大禮堂演出", "校慶校友會晚宴：攜手阿卡北拉社於喜來登演出"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_07.jpg", "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/alumni_banquet_01.jpg", "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_06.jpg"], posY: ["28%", "15%", "25%"], highlight: "跨界宣傳", statLabel: "校慶暨校園演唱會" },
       { tag: "12/04 主辦預告", title: "115-1 五社聯合聖誕（即將舉辦）", subtitle: "115/12/04（五）《雀酥國王管不住弦在登場的聖誕老人》", bullets: ["主辦單位：雀兒輕音社 領銜主辦", "五社聯演：雀兒 × 管弦 × 阿卡北拉 × 國樂 × 登山社", "誠摯邀請評審與全校師生 12/04 一同前來慶祝！"], layout: "hero", photos: ["assets/04_活動影像紀錄/115-1_五社聯合聖誕海報.jpg"], contain: true, highlight: "12/04", statLabel: "雀兒領銜主辦" },
       { tag: "線上經費系統 ①", title: "線上經費系統｜簡介與模組", subtitle: "申請・核銷・報表一站式管理（共 41 筆公開明細）", bullets: ["即時對照現金與銀行餘額", "一鍵匯出 CSV / PDF 備查"], layout: "cols2", photos: ["assets/02_資源管理/財務系統與存摺圖片/image4.png", "assets/02_資源管理/財務系統與存摺圖片/image1.png"], contain: true, highlight: "三大模組", statLabel: "自建財務平台" },
       { tag: "線上經費系統 ②", title: "線上經費系統｜流程與提醒", subtitle: "確認權限 → 填表傳憑證(≤5MB) → 審核入帳 → 匯出歸檔", bullets: ["核對抬頭統編日期防退件", "勿逾期・備份財務資料夾"], layout: "cols3", photos: ["assets/02_資源管理/財務系統與存摺圖片/image2.png", "assets/02_資源管理/財務系統與存摺圖片/image5.png", "assets/02_資源管理/財務系統與存摺圖片/image3.png"], contain: true, highlight: "4步驟", statLabel: "核銷標準作業" },
@@ -781,9 +781,11 @@
 
     function buildSlideHTML(s, idx) {
       const numStr = `${String(idx + 1).padStart(2, "0")} / ${String(SLIDES.length).padStart(2, "0")}`;
-      const tiles = (s.photos || []).map(p =>
-        `<div class="photo-tile ${s.contain ? "contain" : ""}"><img src="${p}" alt="${s.title}"></div>`
-      ).join("");
+      const tiles = (s.photos || []).map((p, pi) => {
+        const py = (s.posY && s.posY[pi]) ? s.posY[pi] : "28%";
+        const styleAttr = s.contain ? "" : ` style="object-position: 50% ${py};"`;
+        return `<div class="photo-tile ${s.contain ? "contain" : ""}"><img src="${p}" alt="${s.title}"${styleAttr}></div>`;
+      }).join("");
 
       let innerHtml = "";
       if (s.layout === "split4" && (s.photos || []).length >= 4) {
