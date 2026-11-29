@@ -439,6 +439,7 @@
               </div>`
               )
               .join("")}
+            ${sr.note ? `<p style="font-size:0.82rem;color:#52504c;margin-top:10px;padding-top:8px;border-top:1px dashed #d8d2c7;line-height:1.5;">${esc(sr.note)}</p>` : ""}
           </div>`
         )
         .join("");
