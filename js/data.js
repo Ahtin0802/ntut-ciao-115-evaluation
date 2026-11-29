@@ -70,7 +70,7 @@ window.EVAL_DATA = {
     { page: 6, title: "活動總覽｜115 年度 11 項核心活動", src: "assets/00_評鑑計畫與另備資料/slides/slide_06.jpg" },
     { page: 7, title: "活動 #01｜114-1 四社聯合聖誕（雀兒承辦・李承霖總召）", src: "assets/00_評鑑計畫與另備資料/slides/slide_07.jpg" },
     { page: 8, title: "活動 #02｜114-2 期末公演《要不要跟我雀認關係？》", src: "assets/00_評鑑計畫與另備資料/slides/slide_08.jpg" },
-    { page: 9, title: "活動 #03｜115 雙溪國小暑期音樂營（7/22–24）", src: "assets/00_評鑑計畫與另備資料/slides/slide_09.jpg" },
+    { page: 9, title: "活動 #03｜115 暑期營隊《溪與雀與烏克麗麗》（大里國小 144 小時）", src: "assets/00_評鑑計畫與另備資料/slides/slide_09.jpg" },
     { page: 10, title: "活動 #04｜115 社團暑遊（前期籌備紀錄）", src: "assets/00_評鑑計畫與另備資料/slides/slide_10.jpg" },
     { page: 11, title: "活動 #05｜115-1 新生營體驗《就「雀」你了！》", src: "assets/00_評鑑計畫與另備資料/slides/slide_11.jpg" },
     { page: 12, title: "活動 #06｜115-1 社團博覽會（攤位 63 號）", src: "assets/00_評鑑計畫與另備資料/slides/slide_12.jpg" },
@@ -80,12 +80,13 @@ window.EVAL_DATA = {
     { page: 16, title: "活動 #09｜115-1 校慶園遊會《Cheer 一杯》（10/31）", src: "assets/00_評鑑計畫與另備資料/slides/slide_16.jpg" },
     { page: 17, title: "活動 #10｜115-1 期中公演《別為青春「雀」步！》", src: "assets/00_評鑑計畫與另備資料/slides/slide_17.jpg" },
     { page: 18, title: "活動 #11｜115-1 淡水社遊（11/14・59 張實拍）", src: "assets/00_評鑑計畫與另備資料/slides/slide_18.jpg" },
-    { page: 19, title: "12/04 主辦預告｜115-1 五社聯合聖誕《雀酥國王管不住弦在登場的聖誕老人》", src: "assets/00_評鑑計畫與另備資料/slides/slide_19.jpg" },
-    { page: 20, title: "線上經費系統 ①｜系統介紹與三大模組", src: "assets/00_評鑑計畫與另備資料/slides/slide_20.jpg" },
-    { page: 21, title: "線上經費系統 ②｜操作流程與注意事項", src: "assets/00_評鑑計畫與另備資料/slides/slide_21.jpg" },
-    { page: 22, title: "財務實證｜收支報表彙整 ＆ 郵局專戶雙印鑑", src: "assets/00_評鑑計畫與另備資料/slides/slide_22.jpg" },
-    { page: 23, title: "設備與數位｜51 項含圖器材清冊", src: "assets/00_評鑑計畫與另備資料/slides/slide_23.jpg" },
-    { page: 24, title: "未來展望｜115-2 接班培訓與全國賽事・感謝評審指教", src: "assets/00_評鑑計畫與另備資料/slides/slide_24.jpg" }
+    { page: 19, title: "校方＆學生會｜校園演唱會 × 喜來登校慶校友會晚宴演出", src: "assets/00_評鑑計畫與另備資料/slides/slide_19.jpg" },
+    { page: 20, title: "12/04 主辦預告｜115-1 五社聯合聖誕《雀酥國王管不住弦在登場的聖誕老人》", src: "assets/00_評鑑計畫與另備資料/slides/slide_20.jpg" },
+    { page: 21, title: "線上經費系統 ①｜系統介紹與三大模組", src: "assets/00_評鑑計畫與另備資料/slides/slide_21.jpg" },
+    { page: 22, title: "線上經費系統 ②｜操作流程與注意事項", src: "assets/00_評鑑計畫與另備資料/slides/slide_22.jpg" },
+    { page: 23, title: "財務實證｜收支報表彙整 ＆ 郵局專戶雙印鑑", src: "assets/00_評鑑計畫與另備資料/slides/slide_23.jpg" },
+    { page: 24, title: "設備與數位｜51 項含圖器材清冊", src: "assets/00_評鑑計畫與另備資料/slides/slide_24.jpg" },
+    { page: 25, title: "未來展望｜115-2 接班培訓與全國賽事・感謝評審指教", src: "assets/00_評鑑計畫與另備資料/slides/slide_25.jpg" }
   ],
 
   officers: [
@@ -379,10 +380,12 @@ window.EVAL_DATA = {
         {
           code: "4-2",
           title: "(2) 協助（配合）學校或社區（民間）團體所舉辦之活動",
-          status: "waived",
-          statusLabel: "無此活動類型（已放棄此項）",
-          summary: "本社本學年度活動重心在於校內輕音推廣、常態社課與公演交流，無「協助（配合）學校或社區（民間）團體所舉辦之活動」此類活動類型，故直接放棄此項評分項目，不另行補件或設置佔位檔。",
-          files: []
+          status: "ready",
+          summary: "積極配合學校與學生會各類大型活動登台演出並推廣社團：① 學生會校園演唱會：以木箱鼓、吉他與口琴等輕音編制於大禮堂滿座師生前演出，現場氣氛熱烈並留下大合照；② 校慶校友會晚宴表演：與阿卡北拉社於台北喜來登大飯店聯袂演出成功；③ 支援校內學生會各類活動表演，持續擴大社團能見度。",
+          files: [
+            { name: "校園演唱會舞台演出全場大合照（campus_concert_07.jpg）", desc: "受邀參與學生會校園演唱會登台演奏，與滿場大禮堂觀眾合影留念。", path: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_07.jpg", type: "image", status: "ready" },
+            { name: "校慶校友會晚宴演出合影（alumni_banquet_01.jpg）", desc: "與阿卡北拉社於台北喜來登大飯店校慶晚宴攜手表演成功。", path: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/alumni_banquet_01.jpg", type: "image", status: "ready" }
+          ]
         },
         {
           code: "4-3",
@@ -397,13 +400,13 @@ window.EVAL_DATA = {
         {
           code: "4-4",
           title: "(4) 年度活動計畫內含有教育優先區中小學營隊活動、帶動中小學社團發展、社區服務及社會關懷等與教育政策相關的活動",
-          status: "partial",
-          summary: "已補入「115 暑期營隊」實際辦理佐證：① 5 張實拍照片記錄社長與幹部於國小教室進行烏克麗麗分組教學（《小星星》與 C/F/G7/Am/Dm 和弦）及戶外帶隊活動；② 3 份暑隊經費明細表（7/22–7/24 為期 3 天、工作人員 6 人、學員 19 人，實際總支出 27,602 元／原估價 38,839 元，含講師費、教材、美勞與獎勵品烏克麗麗）。同時附《09_教育優先區及社會關懷活動規劃書.pdf》作為後續教育優先區與中小學社團帶動之階段性推廣藍圖；尚待補齊暑期營隊完整文字結案書。",
+          status: "ready",
+          summary: "已完成教育部青年發展署青年志工參與服務計畫（計畫編號 012724｜《溪與雀與烏克麗麗》），由「北科大雀兒輕音社附設小雀服務隊」6 名志工（李承霖、宋佩芸、楊宜汝、吳建洲、翁勝鈿、陳鈺庭）於 115/07/22–24 前往宜蘭縣頭城鎮大里國民小學執行 144 小時服務（服務 17 名學童），含 11 頁完整成果報告書、3 份經費明細表（實支 27,602 元）與教學實拍紀錄。",
           files: [
+            { name: "14_115-1暑期營隊青年志工成果報告書.pdf（11 頁完整報告）", desc: "教育部青年發展署青年志工成果報告表（計畫編號 012724｜大里國小・6 名志工 144 小時・17 名學員）。", path: "assets/03_社團活動與結案書/14_115-1暑期營隊青年志工成果報告書.pdf", type: "pdf", status: "ready" },
             { name: "11_115-1暑期營隊實際支出表.xlsx", desc: "7/22–7/24 暑期營隊餐飲、美勞、隊服、烏克麗麗獎品與講師費實際支出明細（27,602 元）。", path: "assets/03_社團活動與結案書/11_115-1暑期營隊實際支出表.xlsx", type: "xlsx", status: "ready" },
             { name: "12_115-1暑期營隊經費估價單.xlsx", desc: "暑期營隊事前編列之交通、餐飲、保險、印刷、教學與雜支預算估價單（38,839 元）。", path: "assets/03_社團活動與結案書/12_115-1暑期營隊經費估價單.xlsx", type: "xlsx", status: "ready" },
-            { name: "09_教育優先區及社會關懷活動規劃書.pdf", desc: "四階段中小學／社區關懷推展規劃與 180 分鐘課程草案（規劃藍圖參考）。", path: "assets/03_社團活動與結案書/09_教育優先區及社會關懷活動規劃書.pdf", type: "pdf", status: "ready" },
-            { name: "[待補]_暑期營隊活動紀錄.pdf", desc: "已備 5 張教學照片與 3 份經費表，待補上完整文字版暑期營隊企劃／結案書 PDF。", path: "assets/03_社團活動與結案書/[待補]_暑期營隊活動紀錄.pdf", type: "pdf", status: "missing" }
+            { name: "09_教育優先區及社會關懷活動規劃書.pdf", desc: "四階段中小學／社區關懷推展規劃與 180 分鐘課程草案（規劃藍圖參考）。", path: "assets/03_社團活動與結案書/09_教育優先區及社會關懷活動規劃書.pdf", type: "pdf", status: "ready" }
           ]
         },
         {
@@ -463,19 +466,19 @@ window.EVAL_DATA = {
     {
       order: 3,
       listName: "暑期營隊",
-      fullTitle: "暑期營隊（兒童烏克麗麗音樂營隊）",
-      date: "115年07月22日～07月24日（依暑隊實際支出表與帳務總表）",
-      location: "國小教室與戶外教學場域（實拍照片 5 張）",
-      partners: "工作人員 6 人、學員 19 人",
-      status: "partial",
-      statusLabel: "已有 5 張照片 + 3 份經費表／待補文字結案書",
-      summary: "已補入 7/22–7/24 暑期營隊實拍照片 5 張（教室投影《小星星》與 C/F/G7/Am/Dm 和弦烏克麗麗分組教學及戶外帶隊）與 3 份經費帳表（估價單 38,839 元、實際支出表 27,602 元、帳務總表 17,162 元）；尚缺正式文字結案書，已保留佔位檔待補。",
-      reportPath: "assets/03_社團活動與結案書/[待補]_暑期營隊活動紀錄.pdf",
+      fullTitle: "暑期營隊《溪與雀與烏克麗麗》（青發署青年志工計畫 #012724）",
+      date: "115年07月22日～07月24日（每日 08:00–17:00）",
+      location: "宜蘭縣頭城鎮大里國民小學（濱海路七段 65 號）",
+      partners: "小雀服務隊 6 名志工（服務總時數 144 小時）｜學員 17 人",
+      status: "ready",
+      statusLabel: "成果報告書(11頁) + 5 張照片 + 經費表齊全",
+      summary: "獲教育部青年發展署計畫編號 012724 核定辦理，由小雀服務隊 6 名幹部社員於大里國小執行 3 天（144 小時）音樂營與烏克麗麗分班教學，並完整留存 11 頁青年志工成果報告表、3 份經費明細表（實支 27,602 元）與教學實拍紀錄。",
+      reportPath: "assets/03_社團活動與結案書/14_115-1暑期營隊青年志工成果報告書.pdf",
       extraDownloads: [
         { label: "實際支出表 (.xlsx)", path: "assets/03_社團活動與結案書/11_115-1暑期營隊實際支出表.xlsx" },
         { label: "經費估價單 (.xlsx)", path: "assets/03_社團活動與結案書/12_115-1暑期營隊經費估價單.xlsx" }
       ],
-      thumb: "assets/04_活動影像紀錄/115-1_暑期營隊照片/summer_camp_01.png",
+      thumb: "assets/04_活動影像紀錄/115-1_暑期營隊照片/summer_camp_05.png",
       galleryKey: "summerCamp"
     },
     {
@@ -840,12 +843,25 @@ window.EVAL_DATA = {
         };
       }),
       videos: []
+    },
+    campusCollab: {
+      title: "配合學校與學生會演出（校園演唱會 × 喜來登校慶校友會晚宴・8 張實拍）",
+      photos: [
+        { src: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_07.jpg", caption: "學生會校園演唱會｜全場大禮堂觀眾大合照" },
+        { src: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/alumni_banquet_01.jpg", caption: "台北喜來登大飯店｜校慶校友會晚宴與阿卡北拉社演出成功" },
+        { src: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_06.jpg", caption: "校園演唱會｜木箱鼓、吉他、口琴與主唱全編制演出" },
+        { src: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_01.jpg", caption: "校園演唱會｜電貝斯／和絃口琴獨奏特寫" },
+        { src: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_02.jpg", caption: "校園演唱會｜木箱鼓節奏演出" },
+        { src: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_03.jpg", caption: "校園演唱會｜木吉他彈唱演出" },
+        { src: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_04.jpg", caption: "校園演唱會｜口琴旋律獨奏" },
+        { src: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_05.jpg", caption: "校園演唱會｜舞台合奏側拍" }
+      ],
+      videos: []
     }
   },
 
-  /* 待補件總清單（2 項） */
+  /* 待補件總清單（1 項） */
   missingChecklist: [
-    { group: "活動名單 #3", code: "活動名單", item: "暑期營隊活動紀錄", status: "已有 5 張教學照＋3 份經費帳表，缺文字結案書", path: "assets/03_社團活動與結案書/[待補]_暑期營隊活動紀錄.pdf" },
     { group: "活動名單 #4", code: "活動名單", item: "暑遊活動紀錄", status: "例會已有籌備紀錄，缺出遊結案書與影像", path: "assets/03_社團活動與結案書/[待補]_暑遊活動紀錄.pdf" }
   ]
 };
