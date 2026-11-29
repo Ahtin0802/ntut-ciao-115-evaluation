@@ -1,0 +1,5 @@
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+assets/00_評鑑計畫與另備資料/templates/

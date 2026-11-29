@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115學年度社團評鑑｜國立臺北科技大學 雀兒輕音社 (@ntut_ciao)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="editorial-body">
+
+  <!-- 左上角固定圓形黑章徽標 (Vitae Hearth 風格複刻 → NTUT CIAO BAND) -->
+  <button class="stamp-logo-btn" id="brandStampBtn" type="button" data-action="switch-tab" data-tab="overview" aria-label="回到雀兒輕音社評鑑主頁">
+    <svg viewBox="0 0 110 110" width="94" height="94" aria-hidden="true">
+      <circle cx="55" cy="55" r="52" fill="#1F1E1C" />
+      <defs>
+        <path id="stampRingPath" d="M 55,55 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+      </defs>
+      <text fill="#F7F5EE" font-family="'Space Mono', monospace" font-size="10.4" font-weight="700" letter-spacing="2.4">
+        <textPath href="#stampRingPath" startOffset="4%">NTUT CIAO BAND · 115 ·</textPath>
+      </text>
+      <!-- 中央手繪小雀兒與音符 -->
+      <g transform="translate(33,35)" fill="none" stroke="#F7F5EE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 26C9 17 16 12 24 12C30 12 34 15 35 21C36 27 31 33 22 34C13 35 9 30 9 26Z" fill="#1F1E1C"/>
+        <path d="M13 22C16 18 22 19 24 23" />
+        <path d="M9 24L3 19L5 27Z" />
+        <circle cx="28" cy="18" r="1.5" fill="#F7F5EE" stroke="none"/>
+        <path d="M35 19L40 20.5L35.5 22.5" />
+        <path d="M20 34V39M26 33V39" />
+        <path d="M34 6V13M34 6L40 4.5V11" stroke="#FA9C7E"/>
+      </g>
+    </svg>
+  </button>
+
+  <!-- 右上角水平米色導覽條（位於頁面頂部） -->
+  <header class="top-nav-strip" id="topNavStrip" aria-label="主要導覽">
+    <nav class="top-nav-links">
+      <button class="nav-tab active" data-tab="overview">主頁簡報</button>
+      <button class="nav-tab" data-tab="planning" id="topActJumpBtn">活動紀錄</button>
+      <button class="nav-tab" data-tab="org">一、組織運作</button>
+      <button class="nav-tab" data-tab="resource">二、資源管理</button>
+      <button class="nav-tab" data-tab="performance">四、績效特色</button>
+      <button class="nav-tab" data-tab="gallery">影像藝廊</button>
+      <button class="nav-tab" data-tab="missing">待補清單</button>
+    </nav>
+    <div class="top-nav-search">
+      <input type="search" id="globalSearch" placeholder="搜尋指標/活動 ↵" aria-label="搜尋評鑑項目" />
+    </div>
+  </header>
+
+  <!-- 捲動後出現於右上角的方形 MENU 按鈕（參考 Vitae Hearth 滾動轉換模式） -->
+  <button class="sticky-menu-btn" id="stickyMenuBtn" type="button" aria-label="開啟導覽選單" aria-expanded="false">
+    <span class="hamburger-lines" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="menu-label">MENU</span>
+  </button>
+
+  <!-- 全螢幕極簡手札選單覆蓋層 -->
+  <div class="menu-overlay" id="fullscreenMenuOverlay" aria-hidden="true">
+    <button class="menu-close-btn" id="closeMenuOverlayBtn" type="button" aria-label="關閉選單">✕</button>
+    <div class="menu-overlay-inner">
+      <div class="menu-overlay-kicker">NTUT CIAO BAND · 115 社團評鑑數位手札</div>
+      <div class="menu-overlay-list">
+        <button class="menu-overlay-link nav-tab active" data-tab="overview"><span>00.</span> 主頁成果簡報（逐張瀏覽）</button>
+        <button class="menu-overlay-link nav-tab" data-tab="org"><span>01.</span> 一、組織運作 <small>20%</small></button>
+        <button class="menu-overlay-link nav-tab" data-tab="resource"><span>02.</span> 二、資源管理 <small>20%</small></button>
+        <button class="menu-overlay-link nav-tab" data-tab="planning"><span>03.</span> 三、規劃與執行（11項活動）<small>25%</small></button>
+        <button class="menu-overlay-link nav-tab" data-tab="performance"><span>04.</span> 四、績效與特色 <small>35%</small></button>
+        <button class="menu-overlay-link nav-tab" data-tab="gallery"><span>05.</span> 活動影像與影音藝廊</button>
+        <button class="menu-overlay-link nav-tab" data-tab="missing"><span>06.</span> 待補件佔位清單</button>
+      </div>
+      <div class="menu-overlay-foot">
+        <p>國立臺北科技大學 雀兒輕音社 (@ntut_ciao) ｜ 評鑑資料期間：114/12/01 ～ 115/11/30</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 滿版沉浸式主視覺 Hero（僅於主頁顯示；子分頁保留緊湊標題） -->
+  <section class="editorial-hero" id="editorialHero">
+    <div class="editorial-hero-bg" aria-hidden="true"></div>
+    <div class="editorial-hero-scrim" aria-hidden="true"></div>
+    <div class="editorial-hero-content">
+      <div class="hero-eyebrow">NTUT 115 ANNUAL CLUB EVALUATION</div>
+      <h1 class="hero-brush-title">
+        <span>NTUT CIAO</span>
+        <span class="hero-zh-line">雀兒輕音社</span>
+      </h1>
+      <p class="hero-script-sub">The Sound of 115 · 音樂與故事的手札</p>
+      <p class="hero-mono-desc">
+        「從音樂中找到快樂，從快樂中得到音樂。」<br />
+        0 基礎也無所謂，想上台給你舞台 ｜ 音聯性社團 · IG @ntut_ciao
+      </p>
+      <div class="hero-cta-row">
+        <button class="ed-btn ed-btn-cream" type="button" data-action="scroll-to-slides">瀏覽成果簡報 ↓</button>
+        <button class="ed-btn ed-btn-outline-light" type="button" data-action="toggle-activities-scroll">查看各活動資料 📂</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 各評鑑分頁內容區 -->
+  <main class="main-shell">
+    <section id="panel-overview" class="tab-panel active"></section>
+    <section id="panel-org" class="tab-panel inner-band"></section>
+    <section id="panel-resource" class="tab-panel inner-band"></section>
+    <section id="panel-planning" class="tab-panel inner-band"></section>
+    <section id="panel-performance" class="tab-panel inner-band"></section>
+    <section id="panel-gallery" class="tab-panel inner-band"></section>
+    <section id="panel-missing" class="tab-panel inner-band"></section>
+  </main>
+
+  <!-- 深炭黑疊加攝影之編輯式頁尾 (對齊 Vitae Hearth 頁尾格局) -->
+  <footer class="editorial-footer">
+    <div class="footer-photo-bg" aria-hidden="true"></div>
+    <div class="footer-scrim" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <div class="footer-top-row">
+        <div class="footer-brand-col">
+          <div class="footer-white-stamp" aria-hidden="true">
+            <svg viewBox="0 0 100 100" width="84" height="84">
+              <circle cx="50" cy="50" r="47" fill="#F7F5EE" />
+              <defs>
+                <path id="footerRingPath" d="M 50,50 m -32,0 a 32,32 0 1,1 64,0 a 32,32 0 1,1 -64,0" />
+              </defs>
+              <text fill="#1F1E1C" font-family="'Space Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="2">
+                <textPath href="#footerRingPath" startOffset="4%">NTUT CIAO · 115 ·</textPath>
+              </text>
+              <g transform="translate(30,31)" fill="none" stroke="#1F1E1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 24C8 16 15 11 22 11C28 11 31 14 32 19C33 25 28 30 20 31C12 32 8 27 8 24Z"/>
+                <path d="M8 22L2 17L4 25Z"/>
+                <circle cx="26" cy="17" r="1.4" fill="#1F1E1C" stroke="none"/>
+                <path d="M32 18L37 19.5L32.5 21.5"/>
+              </g>
+            </svg>
+          </div>
+          <h2 class="footer-tagline">讓輕音樂成為北科校園裡最溫暖的日常。</h2>
+        </div>
+      </div>
+
+      <div class="footer-meta-grid">
+        <div>
+          <p class="footer-mono">社團名稱：國立臺北科技大學 雀兒輕音社 (NTUT CIAO BAND)</p>
+          <p class="footer-mono">社辦位置：學生活動中心（中正館）五樓電梯出來右轉第二間</p>
+          <p class="footer-mono">社課時間：每週二 19:00 ｜ 四教 302 教室</p>
+          <p class="footer-mono">評鑑範圍：114年12月01日 ～ 115年11月30日（含 115/12/04 聖誕聯辦籌備）</p>
+        </div>
+        <div class="footer-links-col">
+          <div class="footer-social-circles">
+            <a class="social-circle" href="https://www.instagram.com/ntut_ciao/" target="_blank" rel="noopener" title="Instagram @ntut_ciao">IG</a>
+            <button class="social-circle" type="button" data-action="switch-tab" data-tab="gallery" title="影像藝廊">圖</button>
+            <button class="social-circle" type="button" data-action="switch-tab" data-tab="missing" title="待補件清單">清</button>
+          </div>
+          <p class="footer-copyright">© 115學年度 國立臺北科技大學 雀兒輕音社 (@ntut_ciao) ｜ 依據《115年度學生社團評鑑與觀摩活動實施計畫》數位呈現</p>
+        </div>
+      </div>
+    </div>
+    <!-- 右下角白色手繪植物/樂器邊緣插畫 SVG -->
+    <svg class="footer-doodle-art" viewBox="0 0 260 220" width="240" height="200" fill="none" aria-hidden="true">
+      <path d="M180 215C175 160 190 110 235 65M188 150C155 125 125 110 95 115C118 145 148 155 186 155M195 118C165 95 145 70 142 35C170 55 190 82 197 118M204 162C225 142 248 135 262 145C245 168 225 174 202 167" stroke="rgba(255,255,255,0.82)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="95" cy="92" r="14" stroke="rgba(255,255,255,0.75)" stroke-width="2.5"/>
+      <path d="M109 92V48L135 42V54" stroke="rgba(255,255,255,0.75)" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </footer>
+
+  <!-- 內嵌 PDF / 圖片預覽燈箱 Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-head">
+        <h3 id="modalTitle">檔案預覽</h3>
+        <div class="evidence-actions" id="modalActions"></div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

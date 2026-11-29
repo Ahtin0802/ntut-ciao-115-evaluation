@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>115學年度 雀兒輕音社｜社團評鑑成果簡報 ＆ 線上經費系統說明</title>
+  <style>
+    :root {
+      --sticker-sky: #88bbd6;
+      --ink-navy: #0d2842;
+      --ink-brown: #2d241e;
+      --warm-cream: #faf4e6;
+      --coral: #e86f52;
+      --mustard: #e6a825;
+      --font-zh: "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-zh);
+      background: #e9f2f7;
+      color: var(--ink-brown);
+      min-height: 100vh;
+    }
+
+    /* Top control bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 40, 66, 0.96);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      object-fit: cover;
+    }
+    .brand h1 { font-size: 1.08rem; font-weight: 800; line-height: 1.25; }
+    .brand p { font-size: 0.78rem; color: #bfe0f2; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      border: 1.5px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: rgba(255,255,255,0.22); }
+    .btn.active {
+      background: var(--mustard);
+      color: #1c140d;
+      border-color: var(--mustard);
+      box-shadow: 0 2px 10px rgba(230,168,37,0.4);
+    }
+    .btn.accent {
+      background: var(--coral);
+      border-color: var(--coral);
+    }
+
+    /* Main workspace */
+    .workspace {
+      max-width: 1320px;
+      margin: 18px auto 40px;
+      padding: 0 18px;
+    }
+
+    .theme-banner {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 2px solid rgba(136, 187, 214, 0.55);
+      box-shadow: 0 4px 14px rgba(13, 40, 66, 0.06);
+    }
+    .theme-banner h2 { font-size: 1.15rem; color: var(--ink-navy); }
+    .theme-banner p { font-size: 0.92rem; color: #475569; margin-top: 2px; }
+
+    /* Stage */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .stage-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-btn {
+      background: var(--ink-navy);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-indicator {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-navy);
+      min-width: 110px;
+      text-align: center;
+    }
+
+    /* Fixed 1280x720 16:9 canvas scaled responsively */
+    .slide-viewport {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(13, 40, 66, 0.22);
+      background: var(--sticker-sky);
+    }
+    .slide-canvas {
+      width: 1280px;
+      height: 720px;
+      transform-origin: top left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* --- Shared Slide Canvas Elements (Large Fonts >= 36-44pt / 20-26pt eq) --- */
+    .slide-bg-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Theme A: Sticker Scrapbook */
+    .theme-A .slide-canvas { background: #88bbd6; }
+    .theme-A .sticker-hero {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: 410px;
+      height: 410px;
+      background: url('assets/00_評鑑計畫與另備資料/bg_sticker.png') center/contain no-repeat;
+      opacity: 0.95;
+      pointer-events: none;
+    }
+    .theme-A .sticker-corner {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      width: 210px;
+      height: 210px;
+      background: url('assets/00_評鑑計畫與另備資料/bg_sticker.png') center/contain no-repeat;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .theme-A .card {
+      position: relative;
+      z-index: 2;
+      margin: 26px 36px;
+      height: 668px;
+      background: rgba(255, 253, 248, 0.93);
+      border: 4px solid #2a4a66;
+      border-radius: 28px;
+      padding: 26px 40px 20px;
+      box-shadow: 0 12px 30px rgba(20, 44, 68, 0.18);
+      display: flex;
+      flex-direction: column;
+    }
+    .theme-A .tape {
+      position: absolute;
+      top: -12px;
+      width: 122px;
+      height: 24px;
+      background: rgba(230, 168, 37, 0.88);
+      border-radius: 4px;
+      transform: rotate(-3deg);
+    }
+    .theme-A .tape.left { left: 68px; }
+    .theme-A .tape.right { right: 68px; transform: rotate(3deg); background: rgba(232, 111, 82, 0.82); }
+    .theme-A .tag-pill {
+      background: #e86f52;
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 20px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .theme-A .slide-title { color: #163654; font-size: 44px; font-weight: 900; line-height: 1.15; margin-top: 8px; }
+    .theme-A .slide-sub { color: #c85a32; font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .theme-A .bullet-list li { color: #2d241e; font-size: 26px; font-weight: 700; line-height: 1.45; }
+    .theme-A .photo-tile {
+      background: #fff;
+      padding: 8px;
+      border: 3px solid #e6a825;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .theme-A .stat-badge {
+      background: #fdf2d6;
+      border: 4px dashed #e6a825;
+      border-radius: 24px;
+      color: #163654;
+    }
+
+    /* Theme B: Clean Bold Poster */
+    .theme-B .slide-canvas { background: #f2f7fb; }
+    .theme-B .sticker-hero {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      width: 560px;
+      height: 560px;
+      background: url('assets/00_評鑑計畫與另備資料/bg_sticker.png') center/contain no-repeat;
+      opacity: 0.22;
+      filter: saturate(0.75);
+      pointer-events: none;
+    }
+    .theme-B .sticker-corner { display: none; }
+    .theme-B .card {
+      position: relative;
+      z-index: 2;
+      margin: 26px 36px;
+      height: 668px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #0d2842;
+      border-left: 16px solid #3886bc;
+      padding: 26px 40px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .theme-B .tape { display: none; }
+    .theme-B .tag-pill {
+      background: #0d2842;
+      color: #fff;
+      padding: 5px 20px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .theme-B .slide-title { color: #0d2842; font-size: 46px; font-weight: 900; line-height: 1.15; margin-top: 8px; }
+    .theme-B .slide-sub { color: #26689a; font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .theme-B .bullet-list li { color: #18222e; font-size: 27px; font-weight: 700; line-height: 1.45; }
+    .theme-B .photo-tile {
+      background: #fff;
+      padding: 7px;
+      border: 3px solid #0d2842;
+    }
+    .theme-B .stat-badge {
+      background: #0d2842;
+      border: 4px solid #3886bc;
+      color: #fff;
+    }
+
+    /* Theme C: Warm Editorial */
+    .theme-C .slide-canvas {
+      background: #faf4e6;
+      border-top: 16px solid #88bbd6;
+      border-bottom: 16px solid #88bbd6;
+    }
+    .theme-C .sticker-hero {
+      position: absolute;
+      right: 26px;
+      bottom: 24px;
+      width: 340px;
+      height: 340px;
+      background: url('assets/00_評鑑計畫與另備資料/bg_sticker.png') center/contain no-repeat;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+    .theme-C .sticker-corner { display: none; }
+    .theme-C .card {
+      position: relative;
+      z-index: 2;
+      margin: 22px 36px;
+      height: 644px;
+      background: rgba(255, 251, 242, 0.94);
+      border: 3px solid #ba8630;
+      border-radius: 18px;
+      padding: 24px 40px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .theme-C .tape { display: none; }
+    .theme-C .tag-pill {
+      background: #ba8630;
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 18px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .theme-C .slide-title {
+      color: #36271e;
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-top: 8px;
+      padding-bottom: 8px;
+      border-bottom: 4px solid #88bbd6;
+    }
+    .theme-C .slide-sub { color: #a85c22; font-size: 24px; font-weight: 800; margin-top: 6px; }
+    .theme-C .bullet-list li { color: #3a2e27; font-size: 26px; font-weight: 700; line-height: 1.45; }
+    .theme-C .photo-tile {
+      background: #fff;
+      padding: 8px;
+      border: 3px solid #88bbd6;
+      border-radius: 12px;
+    }
+    .theme-C .stat-badge {
+      background: #f3ead6;
+      border: 3px solid #ba8630;
+      border-radius: 16px;
+      color: #36271e;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .page-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: #556677;
+    }
+    .kw-inline {
+      font-size: 21px;
+      font-weight: 800;
+      color: #c85a32;
+      margin-top: 4px;
+    }
+    .theme-B .kw-inline { color: #26689a; }
+    .theme-C .kw-inline { color: #a85c22; }
+
+    /* Stat / Hero split body */
+    .card-body {
+      flex: 1;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      margin-top: 14px;
+      min-height: 0;
+    }
+    .bullet-list {
+      flex: 1.15;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .bullet-list li {
+      padding-left: 34px;
+      position: relative;
+    }
+    .bullet-list li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #e86f52;
+      font-size: 22px;
+    }
+
+    /* Multi-photo Showcase Stages */
+    .photo-stage {
+      flex: 1;
+      min-height: 0;
+      margin-top: 12px;
+      display: grid;
+      gap: 14px;
+    }
+    .photo-stage.cols2 { grid-template-columns: 1fr 1fr; }
+    .photo-stage.cols3 { grid-template-columns: repeat(3, 1fr); }
+    .photo-stage.hero2 {
+      grid-template-columns: 1.38fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    .photo-stage.hero2 .photo-tile:first-child { grid-row: span 2; }
+
+    /* Left editorial + Right full-height GIANT hero (e.g. Cover & 12/04 Poster) */
+    .hero-wrap {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 28px;
+      margin-top: 8px;
+      align-items: stretch;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hero-left .slide-title { font-size: 40px; margin-top: 0; }
+    .hero-left .slide-sub { font-size: 23px; margin-top: 0; }
+    .hero-left .bullet-list { flex: 0 0 auto; margin-top: 10px; gap: 16px; }
+    .hero-right {
+      min-height: 0;
+      display: flex;
+    }
+    .hero-right .photo-tile { flex: 1; }
+
+    /* Left narrow column + Right GIANT 2x2 photo stage */
+    .split4-wrap {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 22px;
+      margin-top: 8px;
+      align-items: stretch;
+    }
+    .split4-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .split4-left .slide-title { font-size: 36px; margin-top: 0; }
+    .split4-left .slide-sub { font-size: 22px; margin-top: 0; }
+    .split4-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .split4-bullets li {
+      font-size: 23px;
+      font-weight: 800;
+      color: #2d241e;
+      padding-left: 28px;
+      position: relative;
+      line-height: 1.4;
+    }
+    .split4-bullets li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      color: #e86f52;
+      font-size: 18px;
+    }
+    .split4-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .photo-tile {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 28%;
+      border-radius: 10px;
+      display: block;
+    }
+    .photo-tile.contain img {
+      object-fit: contain;
+      object-position: center;
+    }
+    .photo-box {
+      flex: 1.1;
+      height: 410px;
+      background: #fff;
+      padding: 12px;
+      border: 3px solid #e6a825;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .stat-badge {
+      width: 280px;
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      flex-shrink: 0;
+    }
+    .stat-badge .big {
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .stat-badge .lbl {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 10px;
+      opacity: 0.85;
+    }
+    .card-footer {
+      font-size: 16px;
+      font-weight: 700;
+      color: #5b6978;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Thumbnails grid */
+    .thumbs-section {
+      margin-top: 28px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      border: 2px solid rgba(136,187,214,0.45);
+    }
+    .thumbs-section h3 {
+      font-size: 1.08rem;
+      color: var(--ink-navy);
+      margin-bottom: 12px;
+    }
+    .thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .thumb-item {
+      border: 2px solid #dbe7ef;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #f9fcfe;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .thumb-item:hover { border-color: var(--sticker-sky); background: #eff7fb; }
+    .thumb-item.active { border-color: var(--coral); background: #fff5f2; }
+    .thumb-item .t-num { font-size: 0.78rem; font-weight: 800; color: var(--coral); }
+    .thumb-item .t-ttl { font-size: 0.88rem; font-weight: 700; color: var(--ink-navy); margin-top: 3px; }
+
+    /* Online Finance System Guide Section below */
+    .finance-guide {
+      margin-top: 28px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 26px 30px;
+      border: 3px solid var(--sticker-sky);
+      box-shadow: 0 8px 24px rgba(13, 40, 66, 0.08);
+    }
+    .finance-guide h2 {
+      font-size: 1.55rem;
+      color: var(--ink-navy);
+      margin-bottom: 8px;
+    }
+    .finance-guide .lead {
+      font-size: 1.04rem;
+      color: #334155;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .fg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .fg-card {
+      background: #f5f9fc;
+      border: 2px solid #c9e0ee;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .fg-card h4 { font-size: 1.12rem; color: var(--ink-navy); margin-bottom: 6px; }
+    .fg-card p { font-size: 0.96rem; line-height: 1.6; color: #334155; }
+    .fg-tips {
+      background: #fff8eb;
+      border-left: 6px solid var(--mustard);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .fg-tips h4 { font-size: 1.06rem; color: #7c4d08; margin-bottom: 6px; }
+    .fg-tips ul { padding-left: 20px; line-height: 1.7; font-size: 0.96rem; font-weight: 600; }
+
+    /* Print mode for crisp 16:9 multi-page PDF export */
+    #printDeck { display: none; }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      body { background: #fff; margin: 0; }
+      .topbar, .workspace { display: none !important; }
+      #printDeck { display: block !important; }
+      .print-page {
+        width: 1280px;
+        height: 720px;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+        position: relative;
+      }
+      .print-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="theme-A">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/00_評鑑計畫與另備資料/bg_sticker.png" alt="貼紙背景圖">
+      <div>
+        <h1>雀兒輕音社｜115 學年度社團評鑑成果簡報</h1>
+        <p>國立臺北科技大學 @ntut_ciao・三大樂器・11 項核心活動・12/04 五社聖誕・線上經費系統</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn accent" onclick="jumpSlide(19)">線上經費系統說明</button>
+      <button class="btn" onclick="window.print()">列印 / 存為 PDF</button>
+      <a class="btn" href="index.html">回評鑑主網站</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="theme-banner">
+      <div>
+        <h2 id="themeTitle">115 學年度 雀兒輕音社成果簡報</h2>
+        <p id="themeDesc">以雀兒輕音社視覺搭配滿版活動實拍與精簡重點摘要，並附線上經費系統操作說明。</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" style="background:#0d2842;" id="dlPptx" href="assets/00_評鑑計畫與另備資料/04_115年度社團完整成果簡報_詳細版.pptx" download>下載完整簡報 .pptx</a>
+        <a class="btn" style="background:#26689a;" id="dlPdf" href="assets/00_評鑑計畫與另備資料/04_115年度社團完整成果簡報_詳細版.pdf" target="_blank">開啟完整簡報 .pdf</a>
+      </div>
+    </section>
+
+    <section class="stage-wrap">
+      <div class="stage-nav">
+        <button class="nav-btn" id="prevBtn" onclick="stepSlide(-1)">← 上一頁</button>
+        <div class="page-indicator" id="pageIndicator">第 01 / 24 頁</div>
+        <button class="nav-btn" id="nextBtn" onclick="stepSlide(1)">下一頁 →</button>
+        <button class="nav-btn" style="background:#3886bc;" onclick="toggleFullscreen()">全螢幕簡報 (F)</button>
+      </div>
+
+      <div class="slide-viewport" id="viewport">
+        <div class="slide-canvas" id="activeCanvas"></div>
+      </div>
+    </section>
+
+    <section class="thumbs-section">
+      <h3>全 24 頁快速跳轉目錄（每頁單一主題 × 大字多圖版面）</h3>
+      <div class="thumbs-grid" id="thumbsGrid"></div>
+    </section>
+
+    <section class="finance-guide" id="financeGuide">
+      <h2>線上經費系統網站｜核心介紹與使用說明</h2>
+      <p class="lead">社團自主建置的線上財務管理平台，專責統整經費申請、核銷憑證登錄、餘額稽核與 CSV／PDF 報表匯出，直接銜接「02_資源管理（財務＆總務資料）」評鑑歸檔。</p>
+      <div class="fg-grid">
+        <div class="fg-card">
+          <h4>1. 經費申請與預算控管</h4>
+          <p>填寫活動款項名稱、請款類別、支出日期與整數金額；首頁即時對照「手上現金 NT$ 7,323」與「銀行戶頭 NT$ 36,506」，控管活動預算上限。</p>
+        </div>
+        <div class="fg-card">
+          <h4>2. 核銷登錄與憑證上傳</h4>
+          <p>支援「訪客填寫／幹部填寫」與「自行代墊」標記，可上傳最多 2 份 JPG／PNG／PDF 憑證（單檔 ≤ 5 MB），財務審核撥款後才扣除現金。</p>
+        </div>
+        <div class="fg-card">
+          <h4>3. 帳務報表與紀錄匯出</h4>
+          <p>提供 2026/08–11 共 41 筆完整收支明細查詢，依日期產出總表／分表，支援一鍵「匯出 CSV」與「列印／另存 PDF」供交接與評鑑查核。</p>
+        </div>
+      </div>
+      <div class="fg-tips">
+        <h4>幹部操作重點提醒</h4>
+        <ul>
+          <li>先確認校內／社團指定的線上經費系統網址、登入帳號與「訪客／幹部」對應權限。</li>
+          <li>請款前務必核對發票／收據之<strong>日期、買受人抬頭／統編、金額與明細</strong>是否與申請項目一致，避免退件重填。</li>
+          <li>留意活動核銷期限，完成審核撥款後同步將報表與憑證電子檔備份歸檔至 <code>assets/02_資源管理/</code>（對應 <code>財務&amp;總務 資料/</code>）。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="printDeck"></div>
+
+  <script>
+    const SLIDES = [
+      { tag: "COVER", title: "雀兒輕音社 Ciao Band", subtitle: "國立臺北科技大學｜115 學年度社團評鑑", bullets: ["IG @ntut_ciao・663 粉絲", "0 基礎也無所謂，想上台給你舞台", "11 項活動・139 張實拍・8 份結案"], layout: "hero", photos: ["assets/00_評鑑計畫與另備資料/bg_sticker.png"], contain: true, highlight: "115 評鑑", statLabel: "社團評鑑" },
+      { tag: "核心理念", title: "活潑 ・ 多元 ・ 溫暖", subtitle: "從音樂中找到快樂，從快樂中得到音樂", bullets: ["烏克麗麗 × 木箱鼓 × 複音口琴", "官方 IG 月瀏覽破 2.1 萬"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_01.jpg", "assets/04_活動影像紀錄/114-2_期末公演照片/spring_concert_06.jpg", "assets/04_活動影像紀錄/115-1_新生營照片影片/freshman_camp_04.jpg"], highlight: "2.1萬+", statLabel: "IG 月瀏覽" },
+      { tag: "組織運作", title: "章程制度 × 常態例會", subtitle: "制度分工・三階段驗曲把關", bullets: ["10 章 42 條組織章程 ＋ 社規 14 條", "5 位幹部協作・造冊逾 140 位社員", "6 次常態例會 ＋ 36+ 場活動會議"], layout: "stat", photos: [], highlight: "42條", statLabel: "十章組織章程" },
+      { tag: "發展藍圖", title: "短中長程發展計畫", subtitle: "數位財務 → 接班培訓 → 永續傳承", bullets: ["短期：網頁報帳上線・11 項多元活動", "中期：培訓第 116 屆幹部・備戰全國賽", "長期：數位交接清冊・跨校音樂推廣"], layout: "stat", photos: [], highlight: "116屆", statLabel: "幹部傳承培訓" },
+      { tag: "三大樂器", title: "社團三大樂器介紹", subtitle: "烏克麗麗 × 木箱鼓 × 複音口琴｜零基礎輕鬆上手", bullets: ["左：烏克麗麗（彈唱伴奏）", "中：木箱鼓（節奏）｜右：複音口琴"], layout: "cols3", photos: ["assets/02_資源管理/總務器材圖片/image3.jpg", "assets/02_資源管理/總務器材圖片/image1.png", "assets/02_資源管理/總務器材圖片/image8.jpg"], contain: true, highlight: "三大樂器", statLabel: "三大主打樂器" },
+      { tag: "活動總覽", title: "115 年度 11 項核心活動", subtitle: "8 份企劃結案 ＋ 139 張實拍 ＋ 3 支影音 ＋ 12/04 主辦預告", bullets: ["演出：四社聖誕・期末公演・期中公演・★12/04五社聖誕", "招募：新生營・社博（63 攤）・週二社課・新生茶會", "交流：雙溪暑營・暑遊・桌遊・園遊會・淡水社遊"], layout: "stat", photos: [], highlight: "11項", statLabel: "年度核心活動" },
+      { tag: "活動 #01", title: "114-1 四社聯合聖誕《聖下一週誕還是單身》", subtitle: "114/12/18（四）三教承德廣場｜主辦／承辦：雀兒輕音社", bullets: ["總召李承霖統籌・跨社 18 人工作團隊", "協辦：賦展鋼琴・阿卡北拉・口技社"], layout: "hero2", photos: ["assets/04_活動影像紀錄/114-1_四社聯合聖誕照片/christmas_05.jpg", "assets/04_活動影像紀錄/114-1_四社聯合聖誕照片/christmas_01.jpg", "assets/04_活動影像紀錄/114-1_四社聯合聖誕照片/christmas_02.jpg"], highlight: "12/18", statLabel: "雀兒領銜承辦" },
+      { tag: "活動 #02", title: "114-2 期末公演《要不要跟我雀認關係？》", subtitle: "115/05/20｜10 首多元編制・約 70 觀眾・520 告白箱", bullets: ["44 頁詳實結案報告 ＋ 全場大合照", "多元樂器合唱展現學期訓練成果"], layout: "hero2", photos: ["assets/04_活動影像紀錄/114-2_期末公演照片/spring_concert_06.jpg", "assets/04_活動影像紀錄/114-2_期末公演照片/spring_concert_01.jpg", "assets/04_活動影像紀錄/114-2_期末公演照片/spring_concert_03.jpg"], highlight: "44頁", statLabel: "詳實結案報告" },
+      { tag: "活動 #03", title: "115 雙溪國小暑期音樂營", subtitle: "07/22–24｜實收 $27,820・實支 $27,602", bullets: ["國小烏克麗麗〈小星星〉彈唱教學", "含完整實際支出表與估價單"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_暑期營隊照片/summer_camp_05.png", "assets/04_活動影像紀錄/115-1_暑期營隊照片/summer_camp_03.png", "assets/04_活動影像紀錄/115-1_暑期營隊照片/summer_camp_04.png"], highlight: "7/22–24", statLabel: "雙溪國小實辦" },
+      { tag: "活動 #04", title: "115 社團暑遊籌備", subtitle: "5–6 月｜5 次例會・12 人籌備", bullets: ["05/14–06/11 連續 5 週籌備會議", "12 位幹部社員參與交通與財務規劃", "已附例會紀錄（完整結案待補）"], layout: "stat", photos: [], highlight: "5次例會", statLabel: "12 位社員籌備" },
+      { tag: "活動 #05", title: "115-1 新生營《就「雀」你了！》", subtitle: "09/02–03｜觸及 120 新生・IG 9,804 觀看", bullets: ["三教 208 四梯次 160 分鐘體驗", "87 份問卷・50.8% 想入社"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_新生營照片影片/freshman_camp_09.jpg", "assets/04_活動影像紀錄/115-1_新生營照片影片/freshman_camp_04.jpg", "assets/04_活動影像紀錄/115-1_新生營照片影片/freshman_camp_01.jpg"], highlight: "9,804", statLabel: "IG 短影音觀看" },
+      { tag: "活動 #06", title: "115-1 社團博覽會", subtitle: "09/07–08｜63 號攤位｜新生茶會引流第一（34.5%）", bullets: ["手繪看板 ＋ 彈珠檯互動", "7 頁結案 ＋ 5 張攤位照"], layout: "cols3", photos: ["assets/04_活動影像紀錄/115-1_社團博覽會照片/club_expo_02.jpg", "assets/04_活動影像紀錄/115-1_社團博覽會照片/club_expo_05.jpg", "assets/04_活動影像紀錄/115-1_社團博覽會照片/club_expo_04.jpg"], highlight: "34.5%", statLabel: "茶會引流第一" },
+      { tag: "115-1 社課", title: "115-1 每週二社課", subtitle: "週二 19:00–21:00｜四教 302 教室", bullets: ["前四週 24 / 23 / 23 / 19 人", "第 2 課留存 95.8%・滿意度 4.56–4.89 ★"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_新生營照片影片/freshman_camp_03.jpg", "assets/04_活動影像紀錄/115-1_新生營照片影片/freshman_camp_02.jpg", "assets/04_活動影像紀錄/115-1_新生營照片影片/freshman_camp_04.jpg"], highlight: "95.8%", statLabel: "第 2 課留存率" },
+      { tag: "活動 #07", title: "115-1 新生茶會", subtitle: "09/15 三教 5F｜49 人報名（達成率 122.5%）", bullets: ["問卷滿意度 4.69／5 分", "全場團體合照 ＋ 4 張實拍"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_01.jpg", "assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_02.jpg", "assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_04.jpg"], highlight: "4.69★", statLabel: "問卷平均滿意度" },
+      { tag: "活動 #08", title: "115-1 桌遊小遊戲", subtitle: "10/05（一）｜新舊生破冰・實支 750 元", bullets: ["桌遊分組破冰互動", "12 張團體合照與實拍"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_桌遊之夜照片/board_game_08.jpg", "assets/04_活動影像紀錄/115-1_桌遊之夜照片/board_game_01.jpg", "assets/04_活動影像紀錄/115-1_桌遊之夜照片/board_game_04.jpg"], highlight: "12照", statLabel: "活動實拍紀錄" },
+      { tag: "活動 #09", title: "115-1 校慶園遊會《Cheer 一杯》", subtitle: "10/31（六）｜第 39 號攤位・實收 $1,873", bullets: ["回收紙箱手繪環保招牌", "舞台演唱〈不是因為天氣晴朗才愛你〉", "留存 4 頁活動企劃暨檢討報告"], layout: "stat", photos: [], highlight: "$1,873", statLabel: "校慶擺攤所得" },
+      { tag: "活動 #10", title: "115-1 期中公演《別為青春「雀」步！》", subtitle: "11/12 一大川堂｜9 曲・5 商家贊助 $1,780・77 頁結案", bullets: ["邀臺大烏克麗麗社聯演", "全場大合照 ＋ QR 即時歌單"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_期中公演照片/midterm_concert_05.jpg", "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_concert_03.jpg", "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_concert_06.jpg"], highlight: "77頁", statLabel: "完整結案報告" },
+      { tag: "活動 #11", title: "115-1 淡水社遊", subtitle: "11/14（六）｜滿意度 93.75%・59 張實拍", bullets: ["紅毛城＋淡水河畔團體照", "文化走讀 ＋ 團康（87.5%）"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_社遊照片/club_trip_32.jpg", "assets/04_活動影像紀錄/115-1_社遊照片/club_trip_28.jpg", "assets/04_活動影像紀錄/115-1_社遊照片/club_trip_50.jpg"], highlight: "93.8%", statLabel: "行程滿意度" },
+      { tag: "12/04 主辦預告", title: "115-1 五社聯合聖誕（即將舉辦）", subtitle: "115/12/04（五）《雀酥國王管不住弦在登場的聖誕老人》", bullets: ["主辦單位：雀兒輕音社 領銜主辦", "五社聯演：雀兒 × 管弦 × 阿卡北拉 × 國樂 × 登山社", "誠摯邀請評審與全校師生 12/04 一同前來慶祝！"], layout: "hero", photos: ["assets/04_活動影像紀錄/115-1_五社聯合聖誕海報.jpg"], contain: true, highlight: "12/04", statLabel: "雀兒領銜主辦" },
+      { tag: "線上經費系統 ①", title: "線上經費系統｜簡介與模組", subtitle: "申請・核銷・報表一站式管理（共 41 筆公開明細）", bullets: ["即時對照現金與銀行餘額", "一鍵匯出 CSV / PDF 備查"], layout: "cols2", photos: ["assets/02_資源管理/財務系統與存摺圖片/image4.png", "assets/02_資源管理/財務系統與存摺圖片/image1.png"], contain: true, highlight: "三大模組", statLabel: "自建財務平台" },
+      { tag: "線上經費系統 ②", title: "線上經費系統｜流程與提醒", subtitle: "確認權限 → 填表傳憑證(≤5MB) → 審核入帳 → 匯出歸檔", bullets: ["核對抬頭統編日期防退件", "勿逾期・備份財務資料夾"], layout: "cols3", photos: ["assets/02_資源管理/財務系統與存摺圖片/image2.png", "assets/02_資源管理/財務系統與存摺圖片/image5.png", "assets/02_資源管理/財務系統與存摺圖片/image3.png"], contain: true, highlight: "4步驟", statLabel: "核銷標準作業" },
+      { tag: "財務實證", title: "收支報表 ＆ 郵局雙印鑑", subtitle: "2026/08–11 共 41 筆｜總資金 NT$ 43,829", bullets: ["現金 $7,323 ＋ 郵局 $36,506", "存摺雙印鑑分管・帳證相符"], layout: "cols2", photos: ["assets/02_資源管理/財務系統與存摺圖片/image6.jpg", "assets/02_資源管理/財務系統與存摺圖片/image3.png"], contain: true, highlight: "$43,829", statLabel: "現金＋郵局專戶" },
+      { tag: "設備與數位", title: "51 項含圖器材清冊", subtitle: "56 張實拍照片・《器材管理辦法》10 條", bullets: ["烏克 11 / 吉他 3 / 口琴 8", "含評鑑網頁與即時歌單"], layout: "cols3", photos: ["assets/02_資源管理/總務器材圖片/image10.jpg", "assets/02_資源管理/總務器材圖片/image11.jpg", "assets/02_資源管理/總務器材圖片/image12.png"], highlight: "51項", statLabel: "含照器材盤點" },
+      { tag: "未來展望", title: "115-2 展望 ＆ 感謝聆聽", subtitle: "培訓第 116 屆接班幹部 × 挑戰全國學生音樂比賽", bullets: ["115-2 六模組訓練 116 屆幹部", "報名全國賽口琴大合奏與四重奏"], layout: "hero", photos: ["assets/00_評鑑計畫與另備資料/bg_sticker.png"], contain: true, highlight: "感謝聆聽", statLabel: "@ntut_ciao" }
+    ];
+
+    const THEME_META = {
+      A: {
+        title: "115 學年度 雀兒輕音社成果簡報",
+        desc: "以雀兒輕音社視覺搭配滿版活動實拍與精簡重點摘要，並附線上經費系統操作說明。",
+        pptx: "assets/00_評鑑計畫與另備資料/04_115年度社團完整成果簡報_詳細版.pptx",
+        pdf: "assets/00_評鑑計畫與另備資料/04_115年度社團完整成果簡報_詳細版.pdf"
+      },
+      B: {
+        title: "115 學年度 雀兒輕音社成果簡報",
+        desc: "高對比精簡大字版面。",
+        pptx: "assets/00_評鑑計畫與另備資料/04_115年度社團完整成果簡報_詳細版.pptx",
+        pdf: "assets/00_評鑑計畫與另備資料/04_115年度社團完整成果簡報_詳細版.pdf"
+      },
+      C: {
+        title: "115 學年度 雀兒輕音社成果簡報",
+        desc: "暖色調精簡版面。",
+        pptx: "assets/00_評鑑計畫與另備資料/04_115年度社團完整成果簡報_詳細版.pptx",
+        pdf: "assets/00_評鑑計畫與另備資料/04_115年度社團完整成果簡報_詳細版.pdf"
+      }
+    };
+
+    let currentSlide = 0;
+    let currentTheme = "A";
+
+    function buildSlideHTML(s, idx) {
+      const numStr = `${String(idx + 1).padStart(2, "0")} / ${String(SLIDES.length).padStart(2, "0")}`;
+      const tiles = (s.photos || []).map(p =>
+        `<div class="photo-tile ${s.contain ? "contain" : ""}"><img src="${p}" alt="${s.title}"></div>`
+      ).join("");
+
+      let innerHtml = "";
+      if (s.layout === "split4" && (s.photos || []).length >= 4) {
+        const bHtml = s.bullets.slice(0, 2).map(b => `<li>${b}</li>`).join("");
+        innerHtml = `
+          <div class="split4-wrap">
+            <div class="split4-left">
+              <div class="slide-title">${s.title}</div>
+              <div class="slide-sub">${s.subtitle}</div>
+              <ul class="split4-bullets">${bHtml}</ul>
+            </div>
+            <div class="split4-grid">${tiles}</div>
+          </div>
+        `;
+      } else if (["cols2", "cols3", "hero2"].includes(s.layout) && (s.photos || []).length) {
+        const kw = s.bullets.slice(0, 2).join("　｜　");
+        innerHtml = `
+          <div class="slide-title">${s.title}</div>
+          <div class="kw-inline">${s.subtitle}　◆　${kw}</div>
+          <div class="photo-stage ${s.layout}">${tiles}</div>
+        `;
+      } else if (s.layout === "hero" && (s.photos || []).length) {
+        const bHtml = s.bullets.map(b => `<li>${b}</li>`).join("");
+        innerHtml = `
+          <div class="hero-wrap">
+            <div class="hero-left">
+              <div class="slide-title">${s.title}</div>
+              <div class="slide-sub">${s.subtitle}</div>
+              <ul class="bullet-list">${bHtml}</ul>
+            </div>
+            <div class="hero-right">${tiles}</div>
+          </div>
+        `;
+      } else {
+        const bHtml = s.bullets.map(b => `<li>${b}</li>`).join("");
+        innerHtml = `
+          <div class="slide-title">${s.title}</div>
+          <div class="slide-sub">${s.subtitle}</div>
+          <div class="card-body">
+            <ul class="bullet-list">${bHtml}</ul>
+            <div class="stat-badge"><div class="big">${s.highlight}</div><div class="lbl">${s.statLabel}</div></div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="slide-bg-layer">
+          <div class="sticker-corner"></div>
+          <div class="sticker-hero"></div>
+        </div>
+        <div class="card">
+          <div class="tape left"></div>
+          <div class="tape right"></div>
+          <div class="card-top">
+            <span class="tag-pill">${s.tag}</span>
+            <span class="page-num">${numStr}</span>
+          </div>
+          ${innerHtml}
+          <div class="card-footer">
+            <span>國立臺北科技大學 雀兒輕音社 @ntut_ciao</span>
+            <span>115 學年度社團評鑑</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage() {
+      const s = SLIDES[currentSlide];
+      document.getElementById("activeCanvas").innerHTML = buildSlideHTML(s, currentSlide);
+      document.getElementById("pageIndicator").textContent = `第 ${String(currentSlide + 1).padStart(2, "0")} / ${SLIDES.length} 頁`;
+      document.getElementById("prevBtn").disabled = currentSlide === 0;
+      document.getElementById("nextBtn").disabled = currentSlide === SLIDES.length - 1;
+      document.querySelectorAll(".thumb-item").forEach((el, i) => {
+        el.classList.toggle("active", i === currentSlide);
+      });
+      scaleStage();
+    }
+
+    function renderPrintDeck(filterPages) {
+      const deck = document.getElementById("printDeck");
+      const indices = filterPages ? filterPages.map(p => p - 1) : SLIDES.map((_, i) => i);
+      deck.innerHTML = indices.map(i => `<div class="print-page"><div class="slide-canvas">${buildSlideHTML(SLIDES[i], i)}</div></div>`).join("");
+    }
+
+    function setTheme(mode) {
+      currentTheme = mode;
+      document.body.className = `theme-${mode}`;
+      ["A", "B", "C"].forEach(m => {
+        document.getElementById(`btnTheme${m}`)?.classList.toggle("active", m === mode);
+      });
+      document.getElementById("themeTitle").textContent = THEME_META[mode].title;
+      document.getElementById("themeDesc").textContent = THEME_META[mode].desc;
+      document.getElementById("dlPptx").href = THEME_META[mode].pptx;
+      document.getElementById("dlPdf").href = THEME_META[mode].pdf;
+      renderStage();
+      renderPrintDeck(window.__printSubset || null);
+    }
+
+    function stepSlide(delta) {
+      const next = currentSlide + delta;
+      if (next >= 0 && next < SLIDES.length) {
+        currentSlide = next;
+        renderStage();
+      }
+    }
+
+    function jumpSlide(idx) {
+      currentSlide = idx;
+      renderStage();
+      window.scrollTo({ top: 70, behavior: "smooth" });
+    }
+
+    function scaleStage() {
+      const vp = document.getElementById("viewport");
+      const canvas = document.getElementById("activeCanvas");
+      if (!vp || !canvas) return;
+      const scale = vp.clientWidth / 1280;
+      canvas.style.transform = `scale(${scale})`;
+    }
+
+    function toggleFullscreen() {
+      const vp = document.getElementById("viewport");
+      if (!document.fullscreenElement) {
+        vp.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    // Build thumbnails
+    document.getElementById("thumbsGrid").innerHTML = SLIDES.map((s, i) => `
+      <button class="thumb-item" onclick="jumpSlide(${i})">
+        <div class="t-num">${String(i + 1).padStart(2, "0")} ・ ${s.tag}</div>
+        <div class="t-ttl">${s.title}</div>
+      </button>
+    `).join("");
+
+    // Support URL params for automated headless print-to-pdf of each template or 15-page subset
+    const params = new URLSearchParams(window.location.search);
+    const reqTheme = params.get("theme");
+    const subsetParam = params.get("pages");
+    if (subsetParam) {
+      window.__printSubset = subsetParam.split(",").map(n => parseInt(n, 10)).filter(n => n >= 1 && n <= SLIDES.length);
+    }
+    if (reqTheme && ["A", "B", "C"].includes(reqTheme.toUpperCase())) {
+      setTheme(reqTheme.toUpperCase());
+    } else {
+      setTheme("A");
+    }
+
+    window.addEventListener("resize", scaleStage);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "PageDown") stepSlide(1);
+      if (e.key === "ArrowLeft" || e.key === "PageUp") stepSlide(-1);
+      if (e.key.toLowerCase() === "f") toggleFullscreen();
+    });
+  </script>
+</body>
+</html>
