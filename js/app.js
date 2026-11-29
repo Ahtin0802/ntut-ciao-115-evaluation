@@ -653,8 +653,13 @@
               <path d="M62 11V21M62 11L71 8.5V18" stroke="#262523" stroke-width="2.2" stroke-linecap="round"/>
               <circle cx="59.5" cy="21" r="2.6" fill="#262523"/>
             </svg>
-            <h2>115 年度社團成果介紹簡報</h2>
-            <p class="mono-lead">共 ${slides.length} 頁逐項詳細簡報（含一頁一活動 ＆ 電子財務系統介紹；另附 15 頁規定版 PDF）</p>
+            <h2>115 年度社團成果介紹簡報（15 頁規定版）</h2>
+            <p class="mono-lead">首頁展示符合評鑑規範之 ${slides.length} 頁精選簡報；另備完整 25 頁詳細版置於最上方供隨時開啟或下載</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px;">
+              <a class="btn btn-primary" href="presentation_templates.html" target="_blank">📑 線上瀏覽 25 頁完整版簡報</a>
+              <button class="btn btn-outline" type="button" data-action="preview-pdf" data-path="${detailedUrl}" data-title="${esc(detailedDoc.title)}" data-missing="0">🔍 預覽 25 頁完整版 PDF</button>
+              <a class="btn btn-warm" href="${encodeURI('assets/00_評鑑計畫與另備資料/04_115年度社團完整成果簡報_詳細版.pptx')}" download>⬇ 下載 25 頁完整版 PPTX</a>
+            </div>
             <!-- 森林綠手繪下指彎曲箭頭 -->
             <svg class="green-arrow-svg" width="38" height="44" viewBox="0 0 40 46" fill="none" aria-hidden="true">
               <path d="M20 4C18 16 22 28 20 39M20 39L12 31M20 39L28 31" stroke="#245940" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -675,9 +680,8 @@
                   <button class="btn btn-outline" type="button" data-action="prev-slide" ${currentSlideIdx === 0 ? "disabled" : ""}>◀ 上一張</button>
                   <button class="btn btn-primary" type="button" data-action="next-slide" ${currentSlideIdx === slides.length - 1 ? "disabled" : ""}>下一張 ▶</button>
                   <button class="btn btn-outline" type="button" data-action="fullscreen-presentation">⛶ 全螢幕簡報</button>
-                  <button class="btn btn-outline" type="button" data-action="preview-pdf" data-path="${detailedUrl}" data-title="${esc(detailedDoc.title)}" data-missing="0">🔍 詳細版 PDF</button>
-                  <button class="btn btn-outline" type="button" data-action="preview-pdf" data-path="${slidesUrl}" data-title="${esc(slidesDoc.title)}" data-missing="0">📄 15頁規定版</button>
-                  <a class="btn btn-warm" href="${detailedUrl}" download>⬇ 下載簡報</a>
+                  <button class="btn btn-outline" type="button" data-action="preview-pdf" data-path="${slidesUrl}" data-title="${esc(slidesDoc.title)}" data-missing="0">📄 15頁規定版 PDF</button>
+                  <a class="btn btn-warm" href="${slidesUrl}" download>⬇ 下載 15 頁版</a>
                 </div>
               </div>
 

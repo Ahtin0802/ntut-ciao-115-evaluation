@@ -729,8 +729,8 @@
   <script>
     const SLIDES = [
       { tag: "COVER", title: "雀兒輕音社 Ciao Band", subtitle: "國立臺北科技大學｜115 學年度社團評鑑", bullets: ["IG @ntut_ciao・663 粉絲", "0 基礎也無所謂，想上台給你舞台", "11 項活動・139 張實拍・8 份結案"], layout: "hero", photos: ["assets/00_評鑑計畫與另備資料/bg_sticker.png"], contain: true, highlight: "115 評鑑", statLabel: "社團評鑑" },
-      { tag: "核心理念", title: "活潑 ・ 多元 ・ 溫暖", subtitle: "從音樂中找到快樂，從快樂中得到音樂", bullets: ["烏克麗麗 × 木箱鼓 × 複音口琴", "官方 IG 月瀏覽破 2.1 萬"], layout: "hero2", photos: ["assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_01.jpg", "assets/04_活動影像紀錄/114-2_期末公演照片/spring_concert_06.jpg", "assets/04_活動影像紀錄/115-1_新生營照片影片/freshman_camp_04.jpg"], highlight: "2.1萬+", statLabel: "IG 月瀏覽" },
-      { tag: "組織運作", title: "章程制度 × 常態例會", subtitle: "制度分工・三階段驗曲把關", bullets: ["10 章 42 條組織章程 ＋ 社規 14 條", "5 位幹部協作・造冊逾 140 位社員", "6 次常態例會 ＋ 36+ 場活動會議"], layout: "stat", photos: [], highlight: "42條", statLabel: "十章組織章程" },
+      { tag: "核心理念", title: "核心理念｜活潑・多元・溫暖", subtitle: "「從音樂中找到快樂，從快樂中得到音樂」", bullets: ["Positive 活潑：0 基礎也無所謂，想上台給你舞台", "Diversity 多元：烏克麗麗・木箱鼓・複音口琴共學", "Warmth 溫暖：跨系同好陪伴，官方 IG 月瀏覽破 2.1 萬"], layout: "hero", photos: ["assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_01.jpg"], contain: false, highlight: "2.1萬+", statLabel: "IG 月瀏覽" },
+      { tag: "組織運作", title: "章程規章制度 × 常態例會", subtitle: "《組織章程》10 章 42 條 ＋ 《社團社規》14 條", bullets: ["5 位幹部・逾 140 位社員", "6 次例會・三階段驗曲把關"], layout: "cols2", photos: ["assets/01_組織運作/charter_p1.jpg", "assets/01_組織運作/rules_p1.jpg"], contain: true, highlight: "42條", statLabel: "十章組織章程" },
       { tag: "發展藍圖", title: "短中長程發展計畫", subtitle: "數位財務 → 接班培訓 → 永續傳承", bullets: ["短期：網頁報帳上線・11 項多元活動", "中期：培訓第 116 屆幹部・備戰全國賽", "長期：數位交接清冊・跨校音樂推廣"], layout: "stat", photos: [], highlight: "116屆", statLabel: "幹部傳承培訓" },
       { tag: "三大樂器", title: "社團三大樂器介紹", subtitle: "烏克麗麗 × 木箱鼓 × 複音口琴｜零基礎輕鬆上手", bullets: ["左：烏克麗麗（彈唱伴奏）", "中：木箱鼓（節奏）｜右：複音口琴"], layout: "cols3", photos: ["assets/02_資源管理/總務器材圖片/image3.jpg", "assets/02_資源管理/總務器材圖片/image1.png", "assets/02_資源管理/總務器材圖片/image8.jpg"], contain: true, highlight: "三大樂器", statLabel: "三大主打樂器" },
       { tag: "活動總覽", title: "115 年度 11 項核心活動", subtitle: "8 份企劃結案 ＋ 139 張實拍 ＋ 3 支影音 ＋ 12/04 主辦預告", bullets: ["演出：四社聖誕・期末公演・期中公演・★12/04五社聖誕", "招募：新生營・社博（63 攤）・週二社課・新生茶會", "交流：雙溪暑營・暑遊・桌遊・園遊會・淡水社遊"], layout: "stat", photos: [], highlight: "11項", statLabel: "年度核心活動" },
@@ -779,8 +779,10 @@
     let currentSlide = 0;
     let currentTheme = "A";
 
-    function buildSlideHTML(s, idx) {
-      const numStr = `${String(idx + 1).padStart(2, "0")} / ${String(SLIDES.length).padStart(2, "0")}`;
+    function buildSlideHTML(s, idx, customTotal, customPos) {
+      const dispPos = customPos || (idx + 1);
+      const dispTot = customTotal || SLIDES.length;
+      const numStr = `${String(dispPos).padStart(2, "0")} / ${String(dispTot).padStart(2, "0")}`;
       const tiles = (s.photos || []).map((p, pi) => {
         const py = (s.posY && s.posY[pi]) ? s.posY[pi] : "28%";
         const styleAttr = s.contain ? "" : ` style="object-position: 50% ${py};"`;
@@ -867,7 +869,7 @@
     function renderPrintDeck(filterPages) {
       const deck = document.getElementById("printDeck");
       const indices = filterPages ? filterPages.map(p => p - 1) : SLIDES.map((_, i) => i);
-      deck.innerHTML = indices.map(i => `<div class="print-page"><div class="slide-canvas">${buildSlideHTML(SLIDES[i], i)}</div></div>`).join("");
+      deck.innerHTML = indices.map((i, k) => `<div class="print-page"><div class="slide-canvas">${buildSlideHTML(SLIDES[i], i, indices.length, k + 1)}</div></div>`).join("");
     }
 
     function setTheme(mode) {
