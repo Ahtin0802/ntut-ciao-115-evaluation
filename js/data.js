@@ -767,18 +767,45 @@ window.EVAL_DATA = {
     }
   ],
 
-  /* 活動影像藝廊（對應複製並改名後的真實檔案） */
+  /* 活動影像藝廊（依時間順序排列，對應複製並改名後的真實檔案） */
   galleries: {
-    midterm: {
-      title: "115-1 期中公演《別為青春「雀」步！》（7 張精選高畫質攝影）",
-      photos: Array.from({ length: 7 }, (_, i) => ({
-        src: `assets/04_活動影像紀錄/115-1_期中公演照片/midterm_concert_0${i + 1}.jpg`,
-        caption: `115-1 期中公演現場紀錄 #${i + 1}`
+    christmas: {
+      title: "114-1 四社聯合聖誕晚會《聖下一週誕還是單身》（114/12/18・5 張精選照片）",
+      photos: Array.from({ length: 5 }, (_, i) => ({
+        src: `assets/04_活動影像紀錄/114-1_四社聯合聖誕照片/christmas_0${i + 1}.jpg`,
+        caption: `114-1 四社聯合聖誕紀錄 #${i + 1}`
       })),
       videos: []
     },
+    spring: {
+      title: "114-2 期末公演《要不要跟我雀認關係？》（115/05/20・6 張精選照片）",
+      photos: Array.from({ length: 6 }, (_, i) => ({
+        src: `assets/04_活動影像紀錄/114-2_期末公演照片/spring_concert_0${i + 1}.jpg`,
+        caption: `114-2 期末公演現場紀錄 #${i + 1}`
+      })),
+      videos: []
+    },
+    summerCamp: {
+      title: "115 暑期營隊《兒童烏克麗麗教學》（115/07/22–24・5 張實拍照片）",
+      photos: Array.from({ length: 5 }, (_, i) => ({
+        src: `assets/04_活動影像紀錄/115-1_暑期營隊照片/summer_camp_0${i + 1}.png`,
+        caption: `115 暑期營隊教學與帶隊紀錄 #${i + 1}`
+      })),
+      videos: []
+    },
+    summerTrip: {
+      title: "115 社團暑遊（115 年暑假・57 張實拍與團體照片）",
+      photos: Array.from({ length: 57 }, (_, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        return {
+          src: `assets/04_活動影像紀錄/115-1_暑遊照片/summer_trip_${num}.jpg`,
+          caption: `115 社團暑遊活動紀錄 #${num}`
+        };
+      }),
+      videos: []
+    },
     freshmanCamp: {
-      title: "115-1 新生營社團體驗（36 張實景照片 ＋ 3 支宣傳與回顧影片）",
+      title: "115-1 新生營社團體驗（09/02–03・36 張實景照片 ＋ 3 支宣傳與回顧影片）",
       photos: Array.from({ length: 36 }, (_, i) => {
         const num = String(i + 1).padStart(2, "0");
         return {
@@ -792,8 +819,26 @@ window.EVAL_DATA = {
         { title: "新生營 v1 預告片 (.mov)", src: "assets/04_活動影像紀錄/115-1_新生營照片影片/freshman_camp_teaser.mov" }
       ]
     },
+    clubExpo: {
+      title: "115-1 社團博覽會《合作祕寶獵人》（09/07–08・5 張現場照片）",
+      photos: Array.from({ length: 5 }, (_, i) => ({
+        src: `assets/04_活動影像紀錄/115-1_社團博覽會照片/club_expo_0${i + 1}.jpg`,
+        caption: `115-1 社團博覽會現場紀錄 #${i + 1}`
+      })),
+      videos: []
+    },
+    clubClass: {
+      title: "115-1 每週二社課（09 月起・四教 301 教室・4 張實拍）",
+      photos: [
+        { src: "assets/04_活動影像紀錄/115-1_社課照片/club_class_01.jpg", caption: "週二社課｜黑板 CIAO BAND 社課授課" },
+        { src: "assets/04_活動影像紀錄/115-1_社課照片/club_class_02.jpg", caption: "週二社課｜樂理與簡報講解" },
+        { src: "assets/04_活動影像紀錄/115-1_社課照片/club_class_03.jpg", caption: "週二社課｜教室分組練習與互動" },
+        { src: "assets/04_活動影像紀錄/115-1_社課照片/club_class_04.jpg", caption: "週二社課｜幹部教學與課後指導" }
+      ],
+      videos: []
+    },
     teaParty: {
-      title: "115-1 新生茶會（4 張精選照片；另有 RAW 原始檔供下載）",
+      title: "115-1 新生茶會（09/15・4 張精選照片；另有 RAW 原始檔供下載）",
       photos: Array.from({ length: 4 }, (_, i) => ({
         src: `assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_0${i + 1}.jpg`,
         caption: `115-1 新生茶會現場紀錄 #${i + 1}`
@@ -801,40 +846,8 @@ window.EVAL_DATA = {
       videos: [],
       extraDownload: { label: "下載 RAW 原始照片 (tea_party_raw_01.nef)", path: "assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_raw_01.nef" }
     },
-    spring: {
-      title: "114-2 期末公演《要不要跟我雀認關係？》（6 張精選照片）",
-      photos: Array.from({ length: 6 }, (_, i) => ({
-        src: `assets/04_活動影像紀錄/114-2_期末公演照片/spring_concert_0${i + 1}.jpg`,
-        caption: `114-2 期末公演現場紀錄 #${i + 1}`
-      })),
-      videos: []
-    },
-    christmas: {
-      title: "114-1 四社聯合聖誕晚會《聖下一週誕還是單身》（5 張精選照片）",
-      photos: Array.from({ length: 5 }, (_, i) => ({
-        src: `assets/04_活動影像紀錄/114-1_四社聯合聖誕照片/christmas_0${i + 1}.jpg`,
-        caption: `114-1 四社聯合聖誕紀錄 #${i + 1}`
-      })),
-      videos: []
-    },
-    clubExpo: {
-      title: "115-1 社團博覽會《合作祕寶獵人》（5 張現場照片）",
-      photos: Array.from({ length: 5 }, (_, i) => ({
-        src: `assets/04_活動影像紀錄/115-1_社團博覽會照片/club_expo_0${i + 1}.jpg`,
-        caption: `115-1 社團博覽會現場紀錄 #${i + 1}`
-      })),
-      videos: []
-    },
-    summerCamp: {
-      title: "115 暑期營隊《兒童烏克麗麗教學》（5 張實拍照片）",
-      photos: Array.from({ length: 5 }, (_, i) => ({
-        src: `assets/04_活動影像紀錄/115-1_暑期營隊照片/summer_camp_0${i + 1}.png`,
-        caption: `115 暑期營隊教學與帶隊紀錄 #${i + 1}`
-      })),
-      videos: []
-    },
     boardGame: {
-      title: "115-1 桌遊小遊戲／桌遊之夜（12 張現場照片）",
+      title: "115-1 桌遊小遊戲／桌遊之夜（10/05・12 張現場照片）",
       photos: Array.from({ length: 12 }, (_, i) => {
         const num = String(i + 1).padStart(2, "0");
         return {
@@ -844,19 +857,15 @@ window.EVAL_DATA = {
       }),
       videos: []
     },
-    clubTrip: {
-      title: "115-1 社遊《淡水一日遊》（59 張實拍與團體照片）",
-      photos: Array.from({ length: 59 }, (_, i) => {
-        const num = String(i + 1).padStart(2, "0");
-        return {
-          src: `assets/04_活動影像紀錄/115-1_社遊照片/club_trip_${num}.jpg`,
-          caption: `115-1 淡水一日遊社遊紀錄 #${num}`
-        };
-      }),
+    fair: {
+      title: "115 北科校慶園遊會《Cheer 雀兒一杯》（10/31・攤位 39 實拍）",
+      photos: [
+        { src: "assets/04_活動影像紀錄/115-1_校慶園遊會照片/fair_01.jpg", caption: "校慶園遊會｜攤位 39 號 Cheer（雀兒）一杯與 lala 娃娃實景" }
+      ],
       videos: []
     },
     campusCollab: {
-      title: "配合學校與學生會演出（校園演唱會 × 喜來登校慶校友會晚宴・8 張實拍）",
+      title: "配合學校與學生會演出（10/31 校慶校友會晚宴 × 校園演唱會・8 張實拍）",
       photos: [
         { src: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/campus_concert_07.jpg", caption: "學生會校園演唱會｜全場大禮堂觀眾大合照" },
         { src: "assets/04_活動影像紀錄/115-1_學校與學生會配合演出/alumni_banquet_01.jpg", caption: "台北喜來登大飯店｜校慶校友會晚宴與阿卡北拉社演出成功" },
@@ -869,30 +878,21 @@ window.EVAL_DATA = {
       ],
       videos: []
     },
-    clubClass: {
-      title: "115-1 每週二社課（四教 301 教室・4 張實拍）",
-      photos: [
-        { src: "assets/04_活動影像紀錄/115-1_社課照片/club_class_01.jpg", caption: "週二社課｜黑板 CIAO BAND 社課授課" },
-        { src: "assets/04_活動影像紀錄/115-1_社課照片/club_class_02.jpg", caption: "週二社課｜樂理與簡報講解" },
-        { src: "assets/04_活動影像紀錄/115-1_社課照片/club_class_03.jpg", caption: "週二社課｜教室分組練習與互動" },
-        { src: "assets/04_活動影像紀錄/115-1_社課照片/club_class_04.jpg", caption: "週二社課｜幹部教學與課後指導" }
-      ],
+    midterm: {
+      title: "115-1 期中公演《別為青春「雀」步！》（11/12・7 張精選高畫質攝影）",
+      photos: Array.from({ length: 7 }, (_, i) => ({
+        src: `assets/04_活動影像紀錄/115-1_期中公演照片/midterm_concert_0${i + 1}.jpg`,
+        caption: `115-1 期中公演現場紀錄 #${i + 1}`
+      })),
       videos: []
     },
-    fair: {
-      title: "115 北科校慶園遊會《Cheer（雀兒）一杯》（攤位 39・實拍）",
-      photos: [
-        { src: "assets/04_活動影像紀錄/115-1_校慶園遊會照片/fair_01.jpg", caption: "校慶園遊會｜攤位 39 號 Cheer（雀兒）一杯與 lala 娃娃實景" }
-      ],
-      videos: []
-    },
-    summerTrip: {
-      title: "115 社團暑遊（57 張實拍與團體照片）",
-      photos: Array.from({ length: 57 }, (_, i) => {
+    clubTrip: {
+      title: "115-1 社遊《淡水一日遊》（11/14・59 張實拍與團體照片）",
+      photos: Array.from({ length: 59 }, (_, i) => {
         const num = String(i + 1).padStart(2, "0");
         return {
-          src: `assets/04_活動影像紀錄/115-1_暑遊照片/summer_trip_${num}.jpg`,
-          caption: `115 社團暑遊活動紀錄 #${num}`
+          src: `assets/04_活動影像紀錄/115-1_社遊照片/club_trip_${num}.jpg`,
+          caption: `115-1 淡水一日遊社遊紀錄 #${num}`
         };
       }),
       videos: []
