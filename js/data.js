@@ -224,7 +224,7 @@ window.EVAL_DATA = {
           summary: "已設立社團專用郵局非私人帳戶，於《財務資料》第四節附有「社團存摺、印鑑」實拍佐證圖；組織章程第二十四條、第二十一條及《財務管理辦法》第十一條亦明定郵局帳本與社團大章由專責幹部保管，並於每月月底、學期末與學年末定期整合公告收支明細。",
           files: [
             { name: "社團存摺與印鑑實拍（自財務資料抽出）", desc: "非私人專戶存摺封面與社團大小章實拍佐證。", path: "assets/02_資源管理/財務系統與存摺圖片/image6.jpg", type: "image", status: "ready" },
-            { name: "04_115-1財務管理與收支報表.docx（財務管理辦法）", desc: "含帳冊保管與每月／學期／學年定期公告機制條文。", path: "assets/02_資源管理/04_115-1財務管理與收支報表.docx", type: "docx", status: "ready" }
+            { name: "04_115-1財務管理與收支報表.pdf（財務管理辦法）", desc: "含帳冊保管與每月／學期／學年定期公告機制條文。", path: "assets/02_資源管理/04_115-1財務管理與收支報表.pdf", type: "pdf", status: "ready" }
           ],
           extraWidget: "passbookPhoto"
         },
