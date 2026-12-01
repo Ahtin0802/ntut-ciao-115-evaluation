@@ -699,6 +699,30 @@
               </div>
             </div>
           </div>
+
+          <div class="editorial-sec-head" style="margin:42px 0 18px;">
+            <h2>115 年度社團簡介（2,000 字內正式公文版・共 2 頁）</h2>
+            <p class="mono-lead">依《實施計畫》第八條第(八)-1 項規定製作，點擊頁面可放大檢視，或直接預覽／下載可選取文字 PDF</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px;">
+              <button class="btn btn-primary" type="button" data-action="preview-pdf" data-path="${introUrl}" data-title="${esc(introDoc ? introDoc.title : '115年度社團簡介（2,000字內 PDF）')}" data-missing="0">📄 預覽社團簡介 PDF</button>
+              <a class="btn btn-warm" href="${introUrl}" download>⬇ 下載社團簡介 PDF</a>
+            </div>
+          </div>
+
+          <div class="binder-wrapper">
+            <div class="slide-stage-card" style="padding:18px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:start;">
+                <figure style="margin:0;border:1px solid #d9d4c7;background:#fff;padding:8px;text-align:center;">
+                  <img src="${encodeURI('assets/00_評鑑計畫與另備資料/slides/intro_01.jpg')}" alt="115年度社團簡介 第1頁" style="width:100%;height:auto;display:block;cursor:zoom-in;" data-action="preview-image" data-path="${encodeURI('assets/00_評鑑計畫與另備資料/slides/intro_01.jpg')}" data-title="115 年度社團簡介（第 1 頁／共 2 頁）" />
+                  <figcaption style="margin-top:6px;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-muted);">第 1 頁 / 共 2 頁（點擊放大）</figcaption>
+                </figure>
+                <figure style="margin:0;border:1px solid #d9d4c7;background:#fff;padding:8px;text-align:center;">
+                  <img src="${encodeURI('assets/00_評鑑計畫與另備資料/slides/intro_02.jpg')}" alt="115年度社團簡介 第2頁" style="width:100%;height:auto;display:block;cursor:zoom-in;" data-action="preview-image" data-path="${encodeURI('assets/00_評鑑計畫與另備資料/slides/intro_02.jpg')}" data-title="115 年度社團簡介（第 2 頁／共 2 頁）" />
+                  <figcaption style="margin-top:6px;font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-muted);">第 2 頁 / 共 2 頁（點擊放大）</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
