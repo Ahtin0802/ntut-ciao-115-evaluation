@@ -756,9 +756,6 @@
           <div class="filter-row" style="justify-content:center;" id="homeActivityFilterRow">
             <button class="filter-pill ${activityFilter === "all" ? "active" : ""}" data-act-filter="all">全部活動 (${D.activities.length})</button>
             <button class="filter-pill ${activityFilter === "ready" ? "active" : ""}" data-act-filter="ready">✓ 完整結案書 (${D.activities.filter((a) => a.status === "ready").length})</button>
-            <button class="filter-pill ${activityFilter === "partial" ? "active" : ""}" data-act-filter="partial">◐ 含部分佐證 (${D.activities.filter((a) => a.status === "partial").length})</button>
-            <button class="filter-pill ${activityFilter === "missing" ? "active" : ""}" data-act-filter="missing">! 待補佔位 (${D.activities.filter((a) => a.status === "missing").length})</button>
-            <button class="filter-pill" type="button" data-action="switch-tab" data-tab="planning">前往三、規劃執行專頁 ➔</button>
           </div>
           <div class="journal-grid" id="homepageJournalGrid">
             ${buildJournalCardsHtml()}
