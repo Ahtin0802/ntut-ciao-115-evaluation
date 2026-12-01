@@ -771,11 +771,14 @@ window.EVAL_DATA = {
   /* 活動影像藝廊（依時間順序排列，對應複製並改名後的真實檔案） */
   galleries: {
     christmas: {
-      title: "114-1 四社聯合聖誕晚會《聖下一週誕還是單身》（114/12/18・5 張精選照片）",
-      photos: Array.from({ length: 5 }, (_, i) => ({
-        src: `assets/04_活動影像紀錄/114-1_四社聯合聖誕照片/christmas_0${i + 1}.jpg`,
-        caption: `114-1 四社聯合聖誕紀錄 #${i + 1}`
-      })),
+      title: "114-1 四社聯合聖誕晚會《聖下一週誕還是單身》（114/12/18・24 張精選照片）",
+      photos: Array.from({ length: 24 }, (_, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        return {
+          src: `assets/04_活動影像紀錄/114-1_四社聯合聖誕照片/christmas_${num}.jpg`,
+          caption: `114-1 四社聯合聖誕紀錄 #${num}`
+        };
+      }),
       videos: []
     },
     harmonicaQuartet: {
@@ -795,11 +798,14 @@ window.EVAL_DATA = {
       ]
     },
     spring: {
-      title: "114-2 期末公演《要不要跟我雀認關係？》（115/05/20・6 張精選照片）",
-      photos: Array.from({ length: 6 }, (_, i) => ({
-        src: `assets/04_活動影像紀錄/114-2_期末公演照片/spring_concert_0${i + 1}.jpg`,
-        caption: `114-2 期末公演現場紀錄 #${i + 1}`
-      })),
+      title: "114-2 期末公演《要不要跟我雀認關係？》（115/05/20・24 張精選照片）",
+      photos: Array.from({ length: 24 }, (_, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        return {
+          src: `assets/04_活動影像紀錄/114-2_期末公演照片/spring_concert_${num}.jpg`,
+          caption: `114-2 期末公演現場紀錄 #${num}`
+        };
+      }),
       videos: []
     },
     summerCamp: {
@@ -864,11 +870,14 @@ window.EVAL_DATA = {
       videos: []
     },
     teaParty: {
-      title: "115-1 新生茶會（09/15・4 張精選照片；另有 RAW 原始檔供下載）",
-      photos: Array.from({ length: 4 }, (_, i) => ({
-        src: `assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_0${i + 1}.jpg`,
-        caption: `115-1 新生茶會現場紀錄 #${i + 1}`
-      })),
+      title: "115-1 新生茶會（09/15・24 張精選照片；另有 RAW 原始檔供下載）",
+      photos: Array.from({ length: 24 }, (_, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        return {
+          src: `assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_${num}.jpg`,
+          caption: `115-1 新生茶會現場紀錄 #${num}`
+        };
+      }),
       videos: [],
       extraDownload: { label: "下載 RAW 原始照片 (tea_party_raw_01.nef)", path: "assets/04_活動影像紀錄/115-1_新生茶會照片/tea_party_raw_01.nef" }
     },
@@ -914,12 +923,28 @@ window.EVAL_DATA = {
       videos: []
     },
     midterm: {
-      title: "115-1 期中公演《別為青春「雀」步！》（11/12・7 張精選高畫質攝影）",
-      photos: Array.from({ length: 7 }, (_, i) => ({
-        src: `assets/04_活動影像紀錄/115-1_期中公演照片/midterm_concert_0${i + 1}.jpg`,
-        caption: `115-1 期中公演現場紀錄 #${i + 1}`
-      })),
-      videos: []
+      title: "115-1 期中公演《別為青春「雀」步！》（11/12・40 張精選攝影 ＋ 12 支完整實況影片）",
+      photos: Array.from({ length: 40 }, (_, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        return {
+          src: `assets/04_活動影像紀錄/115-1_期中公演照片/midterm_concert_${num}.jpg`,
+          caption: `115-1 期中公演現場紀錄 #${num}`
+        };
+      }),
+      videos: [
+        { title: "01. 開場表演", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v01_opening.mp4" },
+        { title: "02. 〈長成什麼樣子算愛情〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v02_love_shape.mp4" },
+        { title: "03. 〈能遇見就很不錯了〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v03_nice_to_meet.mp4" },
+        { title: "04. 〈屋頂上的提琴手〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v04_fiddler.mp4" },
+        { title: "05. 〈Cold Blooded〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v05_cold_blooded.mp4" },
+        { title: "06. 〈一樣的月光〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v06_same_moonlight.mp4" },
+        { title: "07. 〈世界が終るまでは〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v07_sekai_ga_owaru.mp4" },
+        { title: "08. 〈帶你去旅行〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v08_travel.mp4" },
+        { title: "09. 〈星星〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v09_stars.mp4" },
+        { title: "10. 〈Boulevard of Broken Dreams〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v10_boulevard.mp4" },
+        { title: "11. 中場抽獎互動 (1)", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v11_raffle_1.mp4" },
+        { title: "12. 中場抽獎互動 (2)", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v12_raffle_2.mp4" }
+      ]
     },
     clubTrip: {
       title: "115-1 社遊《淡水一日遊》（11/14・59 張實拍與團體照片）",
