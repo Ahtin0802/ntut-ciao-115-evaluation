@@ -1382,8 +1382,12 @@ table.sketch-table tr:hover td {
   padding: 16px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
+}
+
+.activity-card > .indicator-actions {
+  margin-top: auto;
 }
 
 .activity-card.missing-card {
