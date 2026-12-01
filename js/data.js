@@ -71,7 +71,7 @@ window.EVAL_DATA = {
     { page: 7, title: "活動 #03｜115 暑期營隊《溪與雀與烏克麗麗》（大里國小 144 小時）", src: "assets/00_評鑑計畫與另備資料/slides/compact_07.jpg" },
     { page: 8, title: "活動 #05｜115-1 新生營體驗《就「雀」你了！》", src: "assets/00_評鑑計畫與另備資料/slides/compact_08.jpg" },
     { page: 9, title: "活動 #06｜115-1 社團博覽會（攤位 63 號）", src: "assets/00_評鑑計畫與另備資料/slides/compact_09.jpg" },
-    { page: 10, title: "115-1 週二社課｜每週二 19:00 四教 302", src: "assets/00_評鑑計畫與另備資料/slides/compact_10.jpg" },
+    { page: 10, title: "115-1 週二社課｜每週二 19:00 四教 301", src: "assets/00_評鑑計畫與另備資料/slides/compact_10.jpg" },
     { page: 11, title: "活動 #10｜115-1 期中公演《別為青春「雀」步！》", src: "assets/00_評鑑計畫與另備資料/slides/compact_11.jpg" },
     { page: 12, title: "校方＆學生會｜校園演唱會 × 喜來登校慶校友會晚宴演出", src: "assets/00_評鑑計畫與另備資料/slides/compact_12.jpg" },
     { page: 13, title: "12/04 主辦預告｜115-1 五社聯合聖誕《雀酥國王管不住弦在登場的聖誕老人》", src: "assets/00_評鑑計畫與另備資料/slides/compact_13.jpg" },
@@ -870,7 +870,7 @@ window.EVAL_DATA = {
       videos: []
     },
     clubClass: {
-      title: "115-1 每週二社課（四教 302 教室・4 張實拍）",
+      title: "115-1 每週二社課（四教 301 教室・4 張實拍）",
       photos: [
         { src: "assets/04_活動影像紀錄/115-1_社課照片/club_class_01.jpg", caption: "週二社課｜黑板 CIAO BAND 社課授課" },
         { src: "assets/04_活動影像紀錄/115-1_社課照片/club_class_02.jpg", caption: "週二社課｜樂理與簡報講解" },
