@@ -700,7 +700,7 @@
             </div>
           </div>
 
-          <div class="editorial-sec-head" style="margin:42px 0 18px;">
+          <div class="editorial-sec-head" style="margin:42px auto 18px;">
             <h2>115 年度社團簡介（2,000 字內正式公文版・共 2 頁）</h2>
             <p class="mono-lead">依《實施計畫》第八條第(八)-1 項規定製作，點擊頁面可放大檢視，或直接預覽／下載可選取文字 PDF</p>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px;">
