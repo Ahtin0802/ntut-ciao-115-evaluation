@@ -1184,6 +1184,8 @@ a:hover {
 }
 
 .indicator-code {
+  display: inline-block;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.82rem;
