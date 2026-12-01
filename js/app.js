@@ -626,8 +626,7 @@
       { id: "resource", icon: "💼", title: "二、資源管理", sub: "配分 20%｜電子財務帳冊、51 項器材清冊" },
       { id: "planning", icon: "🎵", title: "三、規劃與執行", sub: "配分 25%｜11 項活動、社課與美宣報告" },
       { id: "performance", icon: "✨", title: "四、績效與特色", sub: "配分 35%｜12/4 五社聖誕、問卷成效" },
-      { id: "gallery", icon: "📸", title: "影像與花絮藝廊", sub: `${totalPhotos} 張精選現場照片 ＋ ${totalVideos} 支宣傳影片` },
-      { id: "missing", icon: "📋", title: "待補件清單", sub: `${D.missingChecklist.length} 份佔位檔檢核對照` }
+      { id: "gallery", icon: "📸", title: "影像與花絮藝廊", sub: `${totalPhotos} 張精選現場照片 ＋ ${totalVideos} 支宣傳影片` }
     ]
       .map(
         (c) => `
@@ -1200,6 +1199,5 @@
   renderOverview();
   D.sections.forEach(renderSection);
   renderGallery();
-  renderMissing();
   syncStickyMenuVisibility();
 })();
