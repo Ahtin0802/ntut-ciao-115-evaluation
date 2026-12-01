@@ -786,11 +786,20 @@ window.EVAL_DATA = {
       videos: []
     },
     summerCamp: {
-      title: "115 暑期營隊《兒童烏克麗麗教學》（115/07/22–24・5 張實拍照片）",
-      photos: Array.from({ length: 5 }, (_, i) => ({
-        src: `assets/04_活動影像紀錄/115-1_暑期營隊照片/summer_camp_0${i + 1}.png`,
-        caption: `115 暑期營隊教學與帶隊紀錄 #${i + 1}`
-      })),
+      title: "115 暑期營隊《兒童烏克麗麗教學》（115/07/22–24・252 張實拍照片）",
+      photos: [
+        ...Array.from({ length: 5 }, (_, i) => ({
+          src: `assets/04_活動影像紀錄/115-1_暑期營隊照片/summer_camp_0${i + 1}.png`,
+          caption: `115 暑期營隊教學與帶隊紀錄 #${i + 1}`
+        })),
+        ...Array.from({ length: 247 }, (_, i) => {
+          const num = String(i + 6).padStart(3, "0");
+          return {
+            src: `assets/04_活動影像紀錄/115-1_暑期營隊照片/summer_camp_${num}.jpg`,
+            caption: `115 暑期營隊《大里國小》實拍紀錄 #${i + 6}`
+          };
+        })
+      ],
       videos: []
     },
     summerTrip: {
