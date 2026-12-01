@@ -554,7 +554,7 @@ window.EVAL_DATA = {
       summary: "已備齊《Cheer 一杯 園遊會企劃暨檢討書》（含 8:20–16:00 班表、舞台樂團演出〈不是因為天氣晴朗才愛你〉〈Isn't she lovely〉〈光年之外〉彩排細流、1:8 冬瓜檸檬調製、lala 娃娃／餅乾／巴斯克販售與檢討會紀錄），並於《美宣長報告》P.3 附攤位實景照、財務帳冊登載擺攤收入 1,873 元。",
       reportPath: "assets/03_社團活動與結案書/13_115-1校慶園遊會_Cheer一杯_企劃暨檢討書.pdf",
       secondaryReportPath: "assets/02_資源管理/02_美宣長職務與執行成果報告書.pdf",
-      thumb: "assets/04_活動影像紀錄/115-1_校慶園遊會照片/fair_01.jpg",
+      thumb: "assets/04_活動影像紀錄/115-1_校慶園遊會照片/fair_10.jpg",
       galleryKey: "fair"
     },
     {
@@ -858,10 +858,14 @@ window.EVAL_DATA = {
       videos: []
     },
     fair: {
-      title: "115 北科校慶園遊會《Cheer 雀兒一杯》（10/31・攤位 39 實拍）",
-      photos: [
-        { src: "assets/04_活動影像紀錄/115-1_校慶園遊會照片/fair_01.jpg", caption: "校慶園遊會｜攤位 39 號 Cheer（雀兒）一杯與 lala 娃娃實景" }
-      ],
+      title: "115 北科校慶園遊會《Cheer 雀兒一杯》（10/31・26 張實拍）",
+      photos: Array.from({ length: 26 }, (_, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        return {
+          src: `assets/04_活動影像紀錄/115-1_校慶園遊會照片/fair_${num}.jpg`,
+          caption: `115 北科校慶園遊會《Cheer（雀兒）一杯》實拍 #${num}`
+        };
+      }),
       videos: []
     },
     campusCollab: {
