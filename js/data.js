@@ -479,11 +479,11 @@ window.EVAL_DATA = {
       location: "待補（例會已訂妥民宿與規劃細流）",
       partners: "社團幹部與社員（例會統計 12 人）",
       status: "missing",
-      statusLabel: "待補件（例會已有籌備紀錄）",
-      summary: "《12_常態幹部例會會議紀錄彙整.pdf》（115/05/14、05/28、06/04、06/11 例會）已有行程蒐集、民宿預訂、12 人規模與保險／轉帳表單籌備紀錄；惟尚缺出遊後成果結案書與照片影像，保留佔位檔 `[待補]_暑遊活動紀錄.pdf`。",
+      statusLabel: "已補齊 57 張實拍（待補結案書）",
+      summary: "《12_常態幹部例會會議紀錄彙整.pdf》（115/05/14、05/28、06/04、06/11 例會）已有行程蒐集、民宿預訂、12 人規模與保險／轉帳表單籌備紀錄，並已補齊 57 張活動實拍照片；尚缺出遊後成果結案書，保留佔位檔 `[待補]_暑遊活動紀錄.pdf`。",
       reportPath: "assets/03_社團活動與結案書/[待補]_暑遊活動紀錄.pdf",
-      thumb: null,
-      galleryKey: null
+      thumb: "assets/04_活動影像紀錄/115-1_暑遊照片/summer_trip_41.jpg",
+      galleryKey: "summerTrip"
     },
     {
       order: 5,
@@ -885,11 +885,22 @@ window.EVAL_DATA = {
         { src: "assets/04_活動影像紀錄/115-1_校慶園遊會照片/fair_01.jpg", caption: "校慶園遊會｜攤位 39 號 Cheer（雀兒）一杯與 lala 娃娃實景" }
       ],
       videos: []
+    },
+    summerTrip: {
+      title: "115 社團暑遊（57 張實拍與團體照片）",
+      photos: Array.from({ length: 57 }, (_, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        return {
+          src: `assets/04_活動影像紀錄/115-1_暑遊照片/summer_trip_${num}.jpg`,
+          caption: `115 社團暑遊活動紀錄 #${num}`
+        };
+      }),
+      videos: []
     }
   },
 
   /* 待補件總清單（1 項） */
   missingChecklist: [
-    { group: "活動名單 #4", code: "活動名單", item: "暑遊活動紀錄", status: "例會已有籌備紀錄，缺出遊結案書與影像", path: "assets/03_社團活動與結案書/[待補]_暑遊活動紀錄.pdf" }
+    { group: "活動名單 #4", code: "活動名單", item: "暑遊活動紀錄", status: "例會已有籌備紀錄並已補齊 57 張實拍，尚缺出遊結案書", path: "assets/03_社團活動與結案書/[待補]_暑遊活動紀錄.pdf" }
   ]
 };
