@@ -934,17 +934,17 @@ window.EVAL_DATA = {
       }),
       videos: [
         { title: "01. 開場表演", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v01_opening.mp4" },
-        { title: "02. 〈長成什麼樣子算愛情〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v02_love_shape.mp4" },
-        { title: "03. 〈能遇見就很不錯了〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v03_nice_to_meet.mp4" },
-        { title: "04. 〈屋頂上的提琴手〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v04_fiddler.mp4" },
-        { title: "05. 〈Cold Blooded〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v05_cold_blooded.mp4" },
-        { title: "06. 〈一樣的月光〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v06_same_moonlight.mp4" },
-        { title: "07. 〈世界が終るまでは〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v07_sekai_ga_owaru.mp4" },
-        { title: "08. 〈帶你去旅行〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v08_travel.mp4" },
-        { title: "09. 〈星星〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v09_stars.mp4" },
-        { title: "10. 〈Boulevard of Broken Dreams〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v10_boulevard.mp4" },
-        { title: "11. 中場抽獎互動 (1)", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v11_raffle_1.mp4" },
-        { title: "12. 中場抽獎互動 (2)", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v12_raffle_2.mp4" }
+        { title: "02. (1) 〈一樣的月光〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v06_same_moonlight.mp4" },
+        { title: "03. (2) 〈星星〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v09_stars.mp4" },
+        { title: "04. (3) 〈屋頂上的提琴手〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v04_fiddler.mp4" },
+        { title: "05. 第一次抽獎互動", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v11_raffle_1.mp4" },
+        { title: "06. (4) 〈長成什麼樣子算愛情〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v02_love_shape.mp4" },
+        { title: "07. (5) 〈能遇見就很不錯了〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v03_nice_to_meet.mp4" },
+        { title: "08. (6) 〈Boulevard of Broken Dreams〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v10_boulevard.mp4" },
+        { title: "09. (7) 〈帶你去旅行〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v08_travel.mp4" },
+        { title: "10. 第二次抽獎互動", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v12_raffle_2.mp4" },
+        { title: "11. (8) 〈Cold Blooded〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v05_cold_blooded.mp4" },
+        { title: "12. (9) 〈世界が終るまでは〉", src: "assets/04_活動影像紀錄/115-1_期中公演照片/midterm_v07_sekai_ga_owaru.mp4" }
       ]
     },
     clubTrip: {
