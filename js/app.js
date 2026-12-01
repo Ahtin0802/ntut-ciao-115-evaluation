@@ -753,10 +753,6 @@
             <h2>115 年度社團活動紀錄手札</h2>
             <p class="mono-lead">嚴格依據《活動名單.txt》彙整，每張卡片皆可直接開啟結案書 PDF、美宣報告與活動影像</p>
           </div>
-          <div class="filter-row" style="justify-content:center;" id="homeActivityFilterRow">
-            <button class="filter-pill ${activityFilter === "all" ? "active" : ""}" data-act-filter="all">全部活動 (${D.activities.length})</button>
-            <button class="filter-pill ${activityFilter === "ready" ? "active" : ""}" data-act-filter="ready">✓ 完整結案書 (${D.activities.filter((a) => a.status === "ready").length})</button>
-          </div>
           <div class="journal-grid" id="homepageJournalGrid">
             ${buildJournalCardsHtml()}
           </div>
